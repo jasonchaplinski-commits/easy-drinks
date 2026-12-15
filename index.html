@@ -560,24 +560,22 @@ $('hclr').addEventListener('click',()=>{st.have.clear();save();drawHave();draw()
 function draw(){
  const q=st.q.trim(),PQ=q?parseQ(q):null;
  const inCat=d=>q?true:(st.cat===-1||(st.cat===-2?st.favs.has(d.n):st.cat===-3?SEAS().l.includes(d.n):st.cat===-4?d.mine:d.c===st.cat));
- const all=PQ?[...PQ.need,...PQ.ing,...PQ.words]:[];
- let L=D.filter(d=>inCat(d)&&all.every(f=>f(d))&&[...st.fx].every(k=>FX[k][1](d)));let closest=false;
- if(PQ&&!L.length&&all.length){const sc=D.map(d=>[d,all.filter(f=>f(d)).length]).filter(x=>x[1]>0&&x[1]>=Math.ceil(all.length/2));sc.sort((a,b)=>b[1]-a[1]);L=sc.map(x=>x[0]);closest=L.length>0}
+ const terms=PQ?PQ.terms:[],HM=new Map();
+ let L=D.filter(d=>inCat(d)&&(!PQ||PQ.need.every(f=>f(d)))&&[...st.fx].every(k=>FX[k][1](d)));let closest=false;
+ if(terms.length){const min=terms.length<=1?1:Math.ceil(terms.length/2);L=L.filter(d=>{const h=terms.filter(t=>t[1](d)).map(t=>t[0]);HM.set(d,h);return h.length>=min});closest=L.length>0&&!L.some(d=>HM.get(d).length===terms.length)}
  const using=st.have.size>0;
  const rawW=q?q.toLowerCase().split(/[^a-z0-9ñ]+/).filter(w=>w.length>2&&!STOP.has(w)).map(stem):[];
- if(PQ&&!all.length&&rawW.length){const th=L.filter(d=>rawW.some(w=>txt(d).includes(w)));if(th.length)L=th}
+ if(PQ&&!terms.length&&!PQ.need.length&&rawW.length){const th=L.filter(d=>rawW.some(w=>txt(d).includes(w)));if(th.length)L=th}
  const nameHit=d=>rawW.filter(w=>d.n.toLowerCase().includes(w)).length;
- if(PQ&&PQ.soft.length)L=L.map(d=>[d,PQ.soft.reduce((s,f)=>s+f(d),0)+nameHit(d)*5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
- else if(rawW.length)L=L.map(d=>[d,nameHit(d)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ if(PQ)L=L.map(d=>[d,(HM.get(d)||[]).length*10+PQ.soft.reduce((s,f)=>s+f(d),0)+nameHit(d)*3]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  else if(using)L=L.slice().sort((a,b)=>missing(a).length-missing(b).length);
- if(PQ&&st.fx.size&&!closest){}
  $('und').innerHTML=PQ&&PQ.chips.length?'Understood: '+PQ.chips.map(c=>`<b>${c}</b>`).join(''):'';
- $('lt').textContent=q?(closest?'Closest matches':'Search results'):st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':st.cat===-3?SEAS().t:st.cat===-4?'My recipes':C[st.cat];drawMB();
+ $('lt').textContent=q?(closest?'Possible matches':'Search results'):st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':st.cat===-3?SEAS().t:st.cat===-4?'My recipes':C[st.cat];drawMB();
  $('ln').textContent=L.length+' drink'+(L.length===1?'':'s');
  const ready=D.filter(d=>!missing(d).length).length;
  $('hmsg').textContent=using?`You can make ${ready} drink${ready===1?'':'s'} right now.`:'Tap what you have — drinks you can make float to the top.';
  $('grid').innerHTML=L.length?L.map(d=>{const m=missing(d);
-  const tag=using?(m.length?`<span class="miss">Need ${m.length}: ${m.slice(0,2).join(', ')}${m.length>2?'…':''}</span>`:'<span class="ok">You can make this</span>'):'';
+  const hm=HM.get(d);const tag=hm&&terms.length>=2?`<span class="${hm.length===terms.length?'ok':'miss'}">Has ${hm.join(', ')}${hm.length<terms.length?` · ${hm.length} of ${terms.length}`:''}</span>`:using?(m.length?`<span class="miss">Need ${m.length}: ${m.slice(0,2).join(', ')}${m.length>2?'…':''}</span>`:'<span class="ok">You can make this</span>'):'';
   return `<button class="card" data-n="${D.indexOf(d)}">${st.favs.has(d.n)?'<span class="star">★</span>':''}<div class="pic" style="--k:${d.k}">${svg(d)}</div><div class="t"><span class="pill">${d.mine?'My recipe':C[d.c]}</span><h3>${d.n}</h3><small>${d.t} min · ${d.ing.filter(i=>!i[3]).length} ingredients</small>${tag}</div></button>`}).join('')
   :`<p class="empty">${st.cat===-2?'No favorites yet — tap ☆ Save on any recipe.':st.cat===-4?'No recipes yet — tap + Add your own drink.':'No drinks match that. Try other words, or ask the bartender.'}</p>`;
 }
@@ -801,16 +799,18 @@ const QR=[
  [/\b(holiday|christmas|festive|thanksgiving)\b/g,'holiday','soft',d=>HOL.includes(d.n)?1.2:0],
  [/\b(summer|beach|pool|tropical|bbq)\b/g,'summer','soft',d=>SUM.includes(d.n)||/pineapple|coconut/i.test(txt(d))?1:0],
  [/\b(limes?|lemons?|oranges?|cranberr(y|ies)|pineapples?|strawberr(y|ies)|peach(es)?|coconut|mango(es)?|apples?|grapefruit|cherr(y|ies)|watermelon|bananas?|mint|ginger|berr(y|ies)|cucumber)\b/g,null,'ing',null]];
-const STOP=new Set('a an the and or with without some something anything drink drinks make made me i im i\'m want wanna would like for to of that is are good best recipe recipes people guests ppl persons person friends us tonight today please can you get got have ive i\'ve need idea ideas what which one my our it in on at be just really very kind sort type little bit this using use'.split(' '));
+const STOP=new Set('then than has had have its it\'s plus add added adding pour poured mix mixed mixing stir stirred shake shaken over into also little bit lot splash some kind thing stuff called forgot remember name think maybe believe was were there their them they he she said tasted taste tastes it\'s like a an the and or with without some something anything drink drinks make made me i im i\'m want wanna would like for to of that is are good best recipe recipes people guests ppl persons person friends us tonight today please can you get got have ive i\'ve need idea ideas what which one my our it in on at be just really very kind sort type little bit this using use'.split(' '));
 function stem(w){return w.replace(/ies$/,'y').replace(/(ch|sh|x|ss)es$/,'$1').replace(/([^s])s$/,'$1')}
-function parseQ(raw){let q=' '+raw.toLowerCase().replace(/[^a-z0-9ñ'\- ]+/g,' ')+' ';const chips=[],need=[],ing=[],soft=[],found=[];let n=0;
+function parseQ(raw){let q=' '+raw.toLowerCase().replace(/[^a-z0-9ñ'\- ]+/g,' ')+' ';const chips=[],need=[],ing=[],soft=[],found=[],terms=[];let n=0;
+ q=q.replace(/\b(?:a|an|one|two|three|four|half|another|\d+(?:\.\d+)?)?\s*(?:shots?|oz|ounces?|cups?|splash(?:es)?|dash(?:es)?|parts?|jiggers?|bit|little|lot|squeeze|drops?|cans?|bottles?|pours?|glass)\s+(?:of\s+)?(?=[a-z])/g,' ').replace(/\b(?:topped|top|filled|fill|finished)\s+(?:it\s+)?(?:off\s+)?(?:with|up)\b/g,' ');
  const m=q.match(/(\d+)\s*(people|guests|ppl|persons?|friends|of us|adults)/);if(m){n=+m[1];chips.push('for '+n+' people');soft.push(d=>d.c===5?1:0);q=q.replace(m[0],' ')}
  for(const[re,label,kind,fn] of QR){re.lastIndex=0;const hits=q.match(re);if(!hits)continue;
-  if(label===null){for(const h of new Set(hits)){const s2=stem(h);chips.push(s2);found.push(s2);ing.push(d=>txt(d).includes(s2))}}
-  else{chips.push(label);(kind==='need'?need:kind==='ing'?ing:soft).push(fn);if(kind==='ing')found.push(label)}
+  if(label===null){for(const h of new Set(hits)){const s2=stem(h),f=d=>txt(d).includes(s2);chips.push(s2);found.push(s2);ing.push(f);terms.push([s2,f])}}
+  else{chips.push(label);(kind==='need'?need:kind==='ing'?ing:soft).push(fn);if(kind==='ing'){found.push(label);terms.push([label,fn])}}
   q=q.replace(re,' ')}
- const words=q.split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w)).map(w=>{const s2=stem(w);return d=>txt(d).includes(s2)||txt(d).includes(w)});
- return{chips,need,ing,soft,words,n,found}}
+ const ww=q.split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w));
+ const words=ww.map(w=>{const s2=stem(w),f=d=>txt(d).includes(s2)||txt(d).includes(w);terms.push([w,f]);return f});
+ return{chips,need,ing,soft,words,n,found,terms}}
 const FX={quick:['Under 5 min',d=>d.t<=5],few:['3 ingredients or less',d=>req(d).length<=3],bar:['From My Bar',d=>st.have.size>0&&!missing(d).length],frozen:['Frozen',d=>/blend/i.test(d.st.join(' '))],na:['No alcohol',d=>!alc(d)]};
 st.fx=new Set();
 function drawFX(){$('fx').innerHTML=Object.entries(FX).filter(([k])=>!(k==='na'&&age==='no')).map(([k,[l]])=>`<button class="chip" data-x="${k}" aria-pressed="${st.fx.has(k)}">${l}</button>`).join('')}
