@@ -49,6 +49,9 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 ## Built in
 
+- Smart search: type in plain words ("fruity tequila", "hot drinks", "for 20 people") plus quick filters
+- Ask the bartender: describe what you have and the mood, get picks from the app (works offline, no AI service)
+- Add your own drink: save, edit and delete your own recipes (saved on each phone)
 - Splash screen with "Created by Jason Chaplinski"
 - Watch-how video links (YouTube) and a pour meter on every recipe
 - Bartender mode: one big step at a time, shake timer, screen stays on
@@ -59,6 +62,6 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - Seasonal picks and a shareable "I made a…" picture
 - iPhone install guide (Add to Home Screen) shown once on iPhone, and from the footer
 
-- 95 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
+- 96 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
 - No accounts, no tracking, no ads. Favorites and settings stay on each person's phone.
 - "Drink responsibly" note in the footer.
