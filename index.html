@@ -558,12 +558,16 @@ $('hclr').addEventListener('click',()=>{st.have.clear();save();drawHave();draw()
 
 function draw(){
  const q=st.q.trim(),PQ=q?parseQ(q):null;
- let L=D.filter(d=>(st.cat===-1||(st.cat===-2?st.favs.has(d.n):st.cat===-3?SEAS().l.includes(d.n):st.cat===-4?d.mine:d.c===st.cat))&&(!PQ||[...PQ.need,...PQ.ing,...PQ.words].every(f=>f(d)))&&[...st.fx].every(k=>FX[k][1](d)));
+ const inCat=d=>q?true:(st.cat===-1||(st.cat===-2?st.favs.has(d.n):st.cat===-3?SEAS().l.includes(d.n):st.cat===-4?d.mine:d.c===st.cat));
+ const all=PQ?[...PQ.need,...PQ.ing,...PQ.words]:[];
+ let L=D.filter(d=>inCat(d)&&all.every(f=>f(d))&&[...st.fx].every(k=>FX[k][1](d)));let closest=false;
+ if(PQ&&!L.length&&all.length){const sc=D.map(d=>[d,all.filter(f=>f(d)).length]).filter(x=>x[1]>0&&x[1]>=Math.ceil(all.length/2));sc.sort((a,b)=>b[1]-a[1]);L=sc.map(x=>x[0]);closest=L.length>0}
  const using=st.have.size>0;
  if(PQ&&PQ.soft.length)L=L.map(d=>[d,PQ.soft.reduce((s,f)=>s+f(d),0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  else if(using)L=L.slice().sort((a,b)=>missing(a).length-missing(b).length);
+ if(PQ&&st.fx.size&&!closest){}
  $('und').innerHTML=PQ&&PQ.chips.length?'Understood: '+PQ.chips.map(c=>`<b>${c}</b>`).join(''):'';
- $('lt').textContent=q?'Search results':st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':st.cat===-3?SEAS().t:st.cat===-4?'My recipes':C[st.cat];drawMB();
+ $('lt').textContent=q?(closest?'Closest matches':'Search results'):st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':st.cat===-3?SEAS().t:st.cat===-4?'My recipes':C[st.cat];drawMB();
  $('ln').textContent=L.length+' drink'+(L.length===1?'':'s');
  const ready=D.filter(d=>!missing(d).length).length;
  $('hmsg').textContent=using?`You can make ${ready} drink${ready===1?'':'s'} right now.`:'Tap what you have — drinks you can make float to the top.';
@@ -573,7 +577,7 @@ function draw(){
   :`<p class="empty">${st.cat===-2?'No favorites yet — tap ☆ Save on any recipe.':st.cat===-4?'No recipes yet — tap + Add your own drink.':'No drinks match that. Try other words, or ask the bartender.'}</p>`;
 }
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.n)});
-$('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;if(st.q.trim()&&st.cat!==-1){st.cat=-1;drawCats()}draw()});
 
 // detail sheet
 let cur=0,sv=1,P=false,pg=8,pe=1,mode='r',PN=0;
@@ -772,6 +776,7 @@ const QR=[
  [/\b(whiske?y|bourbon|rye|scotch)\b/g,'whiskey','ing',hasI(/whisk|bourbon/i)],
  [/\b(sparkling wine|prosecco|champagne)\b/g,'sparkling wine','ing',hasI(/prosecco/i)],
  [/\b(red wine|white wine|wine|sangria)\b/g,'wine','ing',hasT(/wine|sangria/)],
+ [/\bginger beers?\b/g,'ginger beer','ing',hasI(/ginger beer/i)],
  [/\bbeers?\b/g,'beer','ing',hasI(/lager/i)],
  [/\b(brandy|cognac)\b/g,'brandy','ing',hasI(/brandy/i)],
  [/\bshots?\b/g,'shots','need',d=>d.c===1||!!d.y],
