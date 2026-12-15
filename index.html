@@ -328,6 +328,7 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 .botw{display:flex;gap:8px;align-items:flex-start;align-self:flex-start;width:100%}
 .bot{align-self:flex-start;max-width:94%;display:flex;flex-direction:column;gap:8px;width:100%}
 .bot p{margin:0;background:var(--card);border-radius:18px 18px 18px 4px;padding:10px 14px;border:1.5px solid var(--line)}
+.lkp{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}
 .rc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
 .rc>b{font-size:17px}.rc ul{margin:8px 0;padding-left:18px}.rc li{margin:3px 0}.rc ul span{font-weight:700}.rc i{color:var(--mut);font-style:normal;font-size:13px}
 .rc ol{margin:8px 0 0;padding-left:20px}.rc .rt{margin:8px 0 0;padding:0;border:0;background:none;font-size:14px;color:var(--mut)}
@@ -811,9 +812,14 @@ function renderAI(){
  <form class="askf" id="askf"><input id="aiq" autocomplete="off" placeholder="Ask the bartender…" aria-label="Ask the bartender"><button aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z" fill="#2a0710"/></svg></button></form>`;
  $('xx').onclick=back;
  $('askf').onsubmit=e=>{e.preventDefault();const v=$('aiq').value.trim();if(v)ask(v)};
- $('chat').onclick=e=>{const p=e.target.closest('[data-pick]'),q=e.target.closest('[data-q]'),an=e.target.closest('[data-addname]');if(an){openAdd(null);F.n=an.dataset.addname;F.c=1;renderAdd();return}if(p){PN=+p.dataset.pn||0;open(+p.dataset.pick);PN=0}else if(q)ask(q.dataset.q)};
+ $('chat').onclick=e=>{const p=e.target.closest('[data-pick]'),q=e.target.closest('[data-q]'),an=e.target.closest('[data-addname]'),sv2=e.target.closest('[data-savedb]'),sh2=e.target.closest('[data-showdb]');
+ if(sv2){const d=DBC[+sv2.dataset.savedb];if(d){openAdd(null);F={n:d.n,c:d.c,g:d.g,k:d.k,ing:d.ing.map(i=>({a:i[0]==null?'':String(i[0]),u:i[0]==null?'taste':i[1],n:i[2],o:false})),st:d.st.join('\n'),tip:'From TheCocktailDB',al:d.al};renderAdd()}return}
+ if(sh2){const d=DBC[+sh2.dataset.showdb];if(d){chat.push({b:true,h:dbAnswer([d,...DBC.filter(x=>x!==d)],{})});renderAI()}return}
+ if(an){openAdd(null);F.n=an.dataset.addname;F.c=1;renderAdd();return}if(p){PN=+p.dataset.pn||0;open(+p.dataset.pick);PN=0}else if(q)ask(q.dataset.q)};
  const pn=$('pan');pn.scrollTop=pn.scrollHeight}
-function ask(text){const clean=text.replace(/[<>&"]/g,' ');chat.push({b:false,h:clean});lastQ=clean;chat.push({b:true,h:answer(clean)});renderAI();setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)}
+let LK={};const CDB_KEY='1'; // swap '1' for the TheCocktailDB premium key before wide release
+function ask(text,noLook){const clean=text.replace(/[<>&"]/g,' ');if(!noLook){chat.push({b:false,h:clean});lastQ=clean}LK=noLook?{done:true}:{};const h=answer(clean);chat.push({b:true,h});renderAI();
+ if(LK.pretty){const L=LK,slot=chat.length-1;lookup(L.pretty).then(r=>{chat[slot]={b:true,h:r?dbAnswer(r,L):(LK={done:true},answer(clean).replace(/^/,''))};LK={};renderAI();setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)})}setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)}
 const nz=x=>' '+x.toLowerCase().replace(/ñ/g,'n').replace(/['’]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\b(and|n)\b/g,' ').replace(/\s+/g,' ').trim()+' ';
 const ALIAS={'cuba libre':'Rum & Coke','rum coke':'Rum & Coke','john daly':'Spiked Arnold Palmer','g t':'Gin & Tonic','gin tonic':'Gin & Tonic','mule':'Moscow Mule','mojitos':'Mojito','margaritas':'Margarita','marg':'Margarita','margs':'Margarita','pina colada':'Piña Colada','pinacolada':'Piña Colada','long island':'Long Island Iced Tea','lit':'Long Island Iced Tea','cosmo':'Cosmopolitan','old fashion':'Old Fashioned','espresso martini':'Espresso Martini','jello shot':'Jello Shots','jell o shots':'Jello Shots','sprite tropical':'Tropical Remix','rum sprite':'Tropical Remix','vodka seltzer':'Vodka Seltzer Party Cooler','hot cocoa':'Hot Chocolate','mimosas':'Mimosa','bloody marys':'Bloody Mary','scooby':'Scooby Snack','scoobie snack':'Scooby Snack','scooby snacks':'Scooby Snack','scoobie snacks':'Scooby Snack','scooby doo':'Scooby Snack','green tea':'Green Tea Shot','green tea shots':'Green Tea Shot','brain':'Brain Hemorrhage','brains':'Brain Hemorrhage','brain hemorage':'Brain Hemorrhage','brain hemmorage':'Brain Hemorrhage','baby guiness':'Baby Guinness','cinnamon toast crunch':'Cinnamon Toast Crunch Shot','ctc':'Cinnamon Toast Crunch Shot','fireball rumchata':'Cinnamon Toast Crunch Shot','purple hooters':'Purple Hooter','mind erasers':'Mind Eraser'};
 function findNamed(t){const T=nz(t),hits=[];
@@ -828,12 +834,14 @@ function similar(d,n){const f=flv(d),R=req(d);return D.filter(x=>x!==d&&(x.c===d
 function answer(t){const Q=parseQ(t),lw=t.toLowerCase();
  const named=findNamed(t);
  const tm=lw.match(/(?:called|named)\s+(?:a\s+|an\s+|the\s+)?([a-z0-9' &-]+)/)||lw.match(/(?:how (?:do|can|would|should) (?:you|i|we|u) make|how to make|recipe for|what'?s in|whats in)\s+(?:a\s+|an\s+|the\s+|some\s+)?([a-z0-9' &-]+)/);
- const target=tm?tm[1].replace(/\b(shots?|drinks?|cocktails?|please|for \d+.*)$/,'').trim():'';
+ let target=tm?tm[1].replace(/\b(shots?|drinks?|cocktails?|please|for \d+.*)$/,'').trim():'';
+ {const ws=nz(t).trim().split(' ').filter(w=>w&&!STOP.has(w)&&!/^(shots?|drinks?|cocktails?)$/.test(w));if(!target&&!named.length&&Q.chips.every(c=>c==='shots')&&!nameWords(ws.join(' ')).length&&ws.length&&ws.length<=4&&!/surprise/.test(lw))target=ws.join(' ')}
  const tw=target?nz(target).trim().split(' ').filter(w=>w&&!STOP.has(w)):[];
  if(named.length&&!/surprise/.test(lw)){const d=named[0];const N=Q.n;
   const exact=!tw.length||Object.entries(ALIAS).some(([k,v])=>v===d.n&&nz(target).includes(' '+k+' '))||tw.every(w=>nz(d.n).includes(' '+w+' ')||nz(d.n).includes(' '+w.replace(/s$/,'')+' '));
   return `<p>${!exact?`I don't have a “${target.replace(/\b\w/g,c=>c.toUpperCase())}” exactly — here's the closest, the ${d.n}. You can tap + Add your own drink to save your version.</p><p>`:''}${N?`Here's a ${d.n} for ${N} people — tap Open and Party mode is set up with a shopping list.`:`Here's how to make a ${d.n}:`}</p>${recipeHTML(d)}${card(d,[],N)}${named.length>1?`<p>You also mentioned:</p>`+named.slice(1,3).map(x=>card(x,[],N)).join(''):`<p>You might also like:</p>`+similar(d,2).map(x=>card(x,[],N)).join('')}`+qr()}
  const full=tw.length&&D.some(d=>{const N=nz(d.n);return tw.every(w=>N.includes(' '+w+' ')||N.includes(' '+w.replace(/s$/,'')+' '))});
+ if(target&&!named.length&&!full&&!LK.done){LK={pretty:target.replace(/\b\w/g,c=>c.toUpperCase()),Q};return `<p class="lkp">I don't have “${LK.pretty}” here yet — let me look it up…</p>`}
  if(target&&!named.length&&!full){const pretty=target.replace(/\b\w/g,c=>c.toUpperCase()),part=nameWords(target),close=(part.length?part:D.filter(d=>Q.need.every(f=>f(d))).sort((a,b)=>Q.soft.reduce((s,f)=>s+f(b)-f(a),0))).slice(0,3);
   return `<p>I don't have a recipe called “${pretty}” yet. Look it up online, then add it as your own drink so it's here next time.</p><div class="qr"><a class="web" href="https://www.google.com/search?q=${encodeURIComponent(pretty+' '+(Q.chips.includes('shots')?'shot':'drink')+' recipe')}" target="_blank" rel="noopener">Look it up online</a><a class="web" href="https://www.youtube.com/results?search_query=${encodeURIComponent('how to make '+pretty+' '+(Q.chips.includes('shots')?'shot':'drink'))}" target="_blank" rel="noopener">Watch how on YouTube</a><button data-addname="${pretty}">+ Add “${pretty}”</button></div>${close.length?`<p>${part.length?'Closest names I have:':Q.chips.length?'Closest '+Q.chips[0]+' I have:':'Some favorites in the meantime:'}</p>`+close.map(x=>card(x,[],Q.n)).join(''):''}`+qr()}
  const byName=nameWords(t);
@@ -854,6 +862,30 @@ function answer(t){const Q=parseQ(t),lw=t.toLowerCase();
  let intro=N?`For ${N} people, here's what I'd make`:Q.chips.length?`Here's what fits ${Q.chips.slice(0,3).map(c=>'“'+c+'”').join(', ')}`:`Here are a few good picks`;
  if(/surprise/.test(lw)){const r=[...D].sort(()=>Math.random()-.5).slice(0,3);return `<p>Feeling lucky? Here's what I'd pour:</p>`+r.map(d=>card(d,[],0)).join('')+qr()}
  return `<p>${intro}:</p>`+top.map(x=>card(x.d,hasList?x.miss:[],N)).join('')+(N?`<p>Tap a drink and Party mode is already set for ${N} people, with a shopping list.</p>`:'')+qr()}
+let DBC=[];
+async function lookup(name){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
+ const r=await fetch(`https://www.thecocktaildb.com/api/json/v1/${CDB_KEY}/search.php?s=${encodeURIComponent(name)}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);
+ let L=(r&&r.drinks)||[];if(age==='no')L=L.filter(d=>/non/i.test(d.strAlcoholic||''));if(!L.length)return null;
+ const nn=nz(name);L.sort((a,b)=>(nz(a.strDrink)===nn?-1:0)-(nz(b.strDrink)===nn?-1:0));return L.slice(0,4).map(conv)}catch(e){return null}}
+const FRC={'½':.5,'¼':.25,'¾':.75,'⅓':.33,'⅔':.67};
+function pAmt(m){m=(m||'').trim();if(!m)return[null,''];const x=m.toLowerCase().replace(/[½¼¾⅓⅔]/g,c=>' '+FRC[c]);
+ const mm=x.match(/^([\d.\/ ]+)\s*(oz|ounces?|cl|ml|tsp|teaspoons?|tblsp|tbsp|tablespoons?|cups?|dash(es)?|shots?|jiggers?|parts?|splash(es)?|cl\.)?\b/);
+ if(!mm)return[null,m];let n=0;for(const p of mm[1].trim().split(/\s+/)){if(p.includes('/')){const[a,b]=p.split('/');n+=(+a)/(+b||1)}else n+=+p||0}
+ let u=(mm[2]||'').replace(/\.$/,'');n=Math.round(n*100)/100;if(!n)return[null,m];
+ if(/^cl/.test(u))return[Math.round(n/2.957*4)/4||.25,'oz'];if(/^ml/.test(u))return[Math.round(n/29.57*4)/4||.25,'oz'];
+ if(/^(shot|jigger)/.test(u))return[n*1.5,'oz'];if(/^ounce/.test(u))u='oz';if(/^tea/.test(u))u='tsp';if(/^(tblsp|tablesp)/.test(u))u='tbsp';if(/^cup/.test(u))u='cup';if(/^dash/.test(u))u='dash';if(/^part/.test(u))u='part';if(/^splash/.test(u))return[.5,'oz'];
+ const rest=m.slice(mm[0].length).trim();return[n,u,rest]}
+function conv(x){const ing=[];for(let i=1;i<=15;i++){const nm=x['strIngredient'+i];if(!nm||!nm.trim())continue;const[a,u,rest]=pAmt(x['strMeasure'+i]);
+ ing.push([a,a==null?'':u,clean((a==null&&u?u+' ':'')+(rest?rest+' ':'')+nm)])}
+ const gl=(x.strGlass||'').toLowerCase(),cat=x.strCategory||'';
+ const g=/shot/.test(gl)?'shot':/cocktail|martini/.test(gl)?'martini':/coupe|champagne saucer/.test(gl)?'coupe':/wine|flute|champagne/.test(gl)?'wine':/mug|cup|irish/.test(gl)?'mug':/hurricane|pint|beer|mason|jar|punch/.test(gl)?'tall':/highball|collins/.test(gl)?'highball':/shot/i.test(cat)?'shot':'rocks';
+ const c=/shot/i.test(cat)?1:/non/i.test(x.strAlcoholic||'')?2:/coffee|tea|cocoa/i.test(cat)?3:/punch|party/i.test(cat)?5:/shake|smoothie/i.test(cat)?4:0;
+ const txt2=ing.map(i=>i[2]).join(' ').toLowerCase();
+ const k=/blue curacao|blue/.test(txt2)?'#2fa8e0':/grenadine|cherry|cranberr|strawberr|raspberr/.test(txt2)?'#d8233f':/midori|melon|green|lime|mint|apple/.test(txt2)?'#9ad45a':/coffee|kahlua|chocolate|cola|baileys|cream/.test(txt2)?'#8a5a3a':/orange|peach|pineapple|mango/.test(txt2)?'#ffa64a':'#f0c060';
+ const st=(x.strInstructions||'').split(/(?<=[.!])\s+/).map(clean).filter(Boolean);
+ return{al:!/non/i.test(x.strAlcoholic||''),n:clean(x.strDrink),c,g,k,t:Math.max(2,st.length),ing,st:st.length?st:['Mix and serve.'],thumb:x.strDrinkThumb||'',db:true}}
+function dbAnswer(list,L){DBC=list;const d=list[0];
+ return `<p>I found it in an online drink database:</p>${d.thumb?`<img src="${d.thumb}/small" alt="" style="width:140px;height:140px;border-radius:14px;object-fit:cover" loading="lazy" onerror="this.remove()">`:''}${recipeHTML(d)}<div class="qr"><button data-savedb="0">+ Save “${d.n}” to My recipes</button></div>${list.length>1?`<p>Also found:</p><div class="qr">${list.slice(1).map((x,i)=>`<button data-showdb="${i+1}">${x.n}</button>`).join('')}</div>`:''}<p style="font-size:12px;color:var(--mut)">Recipe from TheCocktailDB.com. Amounts converted to oz.</p>`+qr()}
 function card(d,miss,N){return `<button class="pick" data-pick="${D.indexOf(d)}" data-pn="${N||''}"><span class="ic" style="background:color-mix(in srgb,${d.k} 30%,var(--card))">${svg(d)}</span><span><b>${d.n}</b><small>${miss.length?'Needs '+miss.slice(0,2).join(', ').toLowerCase():N?`Batch for ${N}`:C[d.c]+' · '+d.t+' min'}</small></span><span class="go">Open ›</span></button>`}
 function qr(){const o=age==='no'?['Something sweeter','Hot drink','Surprise me']:['Something stronger','No-alcohol option','Surprise me'];return `<div class="qr">${o.map(x=>`<button data-q="${x==='Surprise me'?x:lastQ+' '+x.replace('Something ','').replace(' option','')}">${x}</button>`).join('')}</div>`}
 $('askb').onclick=openAI;
@@ -864,7 +896,7 @@ const saveMine=()=>{try{localStorage.setItem('easydrinks-mine',JSON.stringify(MI
 const BASE=D.slice();
 function rebuild(){ALL.length=0;BASE.forEach(d=>ALL.push(d));MINE.forEach(d=>ALL.push({...d,mine:true}));boot()}
 let F=null,FE=null,ferr='';
-const UNITS=[['oz','oz'],['tsp','tsp'],['tbsp','tbsp'],['cup','cup'],['dash','dash'],['ml','ml'],['','count'],['taste','to taste']];
+const UNITS=[['oz','oz'],['part','part'],['tsp','tsp'],['tbsp','tbsp'],['cup','cup'],['dash','dash'],['ml','ml'],['','count'],['taste','to taste']];
 const GLS=[['rocks','Rocks'],['highball','Tall'],['martini','Martini'],['coupe','Coupe'],['wine','Wine'],['shot','Shot'],['mug','Mug'],['tall','Shake']];
 const clean=v=>String(v||'').replace(/[<>"]/g,'').replace(/&/g,'and').trim();
 function parseAmt(v){v=String(v||'').trim().replace('½',' 1/2').replace('¼',' 1/4').replace('¾',' 3/4').replace('⅓',' 1/3').replace('⅔',' 2/3').replace('⅛',' 1/8').trim();if(!v)return null;let t=0;for(const p of v.split(/\s+/)){if(p.includes('/')){const[a,b]=p.split('/');t+=(+a)/(+b)}else t+=+p}return isFinite(t)&&t>0?Math.round(t*100)/100:null}
@@ -898,7 +930,7 @@ function renderAdd(){const prev={n:'',g:F.g,k:F.k,ing:[],st:[],c:F.c};
   const n=clean(F.n),ing=F.ing.filter(r=>clean(r.n)).map(r=>{const a=r.u==='taste'?null:parseAmt(r.a);return[a,r.u==='taste'||a==null?'':r.u,clean(r.n)]}),stp=F.st.split('\n').map(clean).filter(Boolean);
   ferr=!n?'Give your drink a name.':!ing.length?'Add at least one ingredient.':!stp.length?'Add at least one step.':'';
   if(ferr){renderAdd();$('pan').querySelector('.err').scrollIntoView({block:'center'});return}
-  const d={id:FE?FE.id:'m'+Date.now(),n,c:F.c,g:F.g,k:F.k,t:Math.max(2,stp.length),ing,st:stp,tip:clean(F.tip)||undefined};
+  const d={id:FE?FE.id:'m'+Date.now(),al:F.al||undefined,n,c:F.c,g:F.g,k:F.k,t:Math.max(2,stp.length),ing,st:stp,tip:clean(F.tip)||undefined};
   if(FE){const i=MINE.findIndex(x=>x.id===FE.id);if(i>=0)MINE[i]=d}else MINE.push(d);saveMine();
   if(age==='no'&&alc(d)){ferr='';rebuild();back();return}
   rebuild();st.cat=-4;drawCats();draw();
@@ -908,8 +940,8 @@ $('addb').onclick=()=>openAdd(null);
 // age gate, drink of the day, shelf
 const ALL=D.slice();
 MINE.forEach(d=>ALL.push({...d,mine:true}));
-const BOOZE=/vodka|^gin$|rum|wine|brandy|tequila|whisk|amaretto|irish cream|cacha|curaçao|lager|bourbon|liqueur|vermouth|campari|aperol|prosecco|schnapps/i;
-const alc=d=>d.ing.some(i=>BOOZE.test(i[2]));
+const BOOZE=/southern comfort|sloe|creme de|crème de|pernod|absinthe|151|everclear|sambuca|j[aä]germeister|kahlua|baileys|chambord|midori|galliano|frangelico|triple sec|cointreau|grand marnier|scotch|cognac|mezcal|sake|soju|bitters|vodka|^gin$|rum|wine|brandy|tequila|whisk|amaretto|irish cream|cacha|curaçao|lager|bourbon|liqueur|vermouth|campari|aperol|prosecco|schnapps/i;
+const alc=d=>!!d.al||d.ing.some(i=>BOOZE.test(i[2]));
 let age=null;try{age=localStorage.getItem('easydrinks-age')}catch(e){}
 let dd=0;
 function boot(){
