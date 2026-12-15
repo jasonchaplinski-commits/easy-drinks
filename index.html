@@ -683,8 +683,8 @@ function render(){if(mode==='r'&&!D[cur]){$('sh').classList.remove('on');documen
  ${P&&water(d)?`<li><label><input type="checkbox" class="ck"><span class="a">${cups(water(d)*N)}</span><span>Cold water <span class="o">stands in for shaking with ice</span></span></label></li>`:''}</ul></div>
  ${P?`<h3>Shopping list</h3><div class="shop">${shopping(d,N).map(x=>`<span>${x}</span>`).join('')}</div>`:''}
  <h3>Watch how</h3>
- <a class="vid" style="--k:${d.k}" href="https://www.youtube.com/results?search_query=${q('how to make a '+d.n)}" target="_blank" rel="noopener">${svg(d).replace('<svg ','<svg class="g" ')}<span class="yt">YouTube</span><span class="pb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a0710"/></svg></span><span class="vl">How to make a ${d.n}</span></a>
- ${T.length?`<p class="vh">Or pick a teacher:</p><div class="tch">${T.map(t=>`<a href="https://www.youtube.com/results?search_query=${q(t+' '+d.n)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`:''}
+ ${(()=>{const v=okYT(d.vid||VID[d.n]);return `<a class="vid" style="--k:${d.k}" href="${v||'https://www.youtube.com/results?search_query='+q('how to make a '+d.n)}" target="_blank" rel="noopener">`})()}${svg(d).replace('<svg ','<svg class="g" ')}<span class="yt">YouTube</span><span class="pb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a0710"/></svg></span><span class="vl">${okYT(d.vid||VID[d.n])?'Watch the video: ':''}How to make a ${d.n}</span></a>
+ ${T.length?`<p class="vh">Or pick a teacher:</p><div class="tch">${T.map(t=>`<a href="https://www.youtube.com/results?search_query=${q(t+' '+d.n)}" target="_blank" rel="noopener">${t}</a>`).join('')}${okYT(d.vid||VID[d.n])?`<a href="https://www.youtube.com/results?search_query=${q('how to make a '+d.n)}" target="_blank" rel="noopener">More videos</a>`:''}</div>`:''}
  <h3>Steps</h3><ol class="sl">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol>
  ${d.tip?`<div class="tip"><b>Tip:</b> ${d.tip}</div>`:''}
  <button class="cp" id="cp">${P?'Send shopping list':'Copy ingredient list'}</button>
@@ -1144,7 +1144,7 @@ function renderAI(){
  $('xx').onclick=back;
  $('askf').onsubmit=e=>{e.preventDefault();const v=$('aiq').value.trim();if(v)ask(v)};
  $('chat').onclick=e=>{const p=e.target.closest('[data-pick]'),q=e.target.closest('[data-q]'),an=e.target.closest('[data-addname]'),sv2=e.target.closest('[data-savedb]'),sh2=e.target.closest('[data-showdb]');
- if(sv2){const d=DBC[+sv2.dataset.savedb];if(d){openAdd(null);F={n:d.n,c:d.c,g:d.g,k:d.k,ing:d.ing.map(i=>({a:i[0]==null?'':String(i[0]),u:i[0]==null?'taste':i[1],n:i[2],o:false})),st:d.st.join('\n'),tip:'From TheCocktailDB',al:d.al};renderAdd()}return}
+ if(sv2){const d=DBC[+sv2.dataset.savedb];if(d){openAdd(null);F={n:d.n,c:d.c,g:d.g,k:d.k,ing:d.ing.map(i=>({a:i[0]==null?'':String(i[0]),u:i[0]==null?'taste':i[1],n:i[2],o:false})),st:d.st.join('\n'),tip:'From TheCocktailDB',al:d.al,vid:d.vid};renderAdd()}return}
  const pdk=e.target.closest('[data-pdrink]'),pkk=e.target.closest('[data-pairk]');if(pdk){open(+pdk.dataset.pdrink);return}if(pkk){openPair(pkk.dataset.pairk);return}
  const idb=e.target.closest('[data-ingdb]');if(idb){const x=idb.dataset.ingdb,pr=x.replace(/\b\w/g,c=>c.toUpperCase());chat.push({b:true,h:`<p class="lkp">Checking online for more drinks with ${pr}…</p>`});const slot=chat.length-1;renderAI();lookupIng(x).then(r=>{chat[slot]={b:true,h:r&&r.list.length?ingAnswer(r,pr):`<p>No extra ${pr} drinks online — the ones above are the best bets.</p>`};renderAI();const pn=$('pan');pn.scrollTop=pn.scrollHeight});return}
  if(sh2){const d=DBC[+sh2.dataset.showdb];if(d){chat.push({b:true,h:dbAnswer([d,...DBC.filter(x=>x!==d)],{})});renderAI()}return}
@@ -1235,6 +1235,8 @@ function answer(t){t=fixIng(t);const Q=parseQ(t),lw=t.toLowerCase();
  if(/surprise/.test(lw)){const r=[...D].sort(()=>Math.random()-.5).slice(0,3);return `<p>Feeling lucky? Here's what I'd pour:</p>`+r.map(d=>card(d,[],0)).join('')+qr()}
  return `<p>${intro}:</p>`+top.map(x=>card(x.d,hasList?x.miss:[],N)).join('')+(N?`<p>Tap a drink and Party mode is already set for ${N} people, with a shopping list.</p>`:'')+qr()}
 let DBC=[];
+const VID={"Old Fashioned": "https://www.youtube.com/watch?v=YsE_igrPXZs", "Whiskey Sour": "https://www.youtube.com/watch?v=hFKZPzfngcU", "Negroni": "https://www.youtube.com/watch?v=Y4LH0FQlU8Q", "Screwdriver": "https://www.youtube.com/watch?v=ce_YOgaEo3Q", "Sidecar": "https://www.youtube.com/watch?v=uvKKILoO-Nk", "Manhattan": "https://www.youtube.com/watch?v=TFWPtkNoF4Y"};
+const okYT=u=>/^https:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{6,}/.test(u||'')?u:'';
 
 async function cdb(path){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);try{const r=await fetch(`https://www.thecocktaildb.com/api/json/v2/${CDB_KEY}/${path}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);return r}catch(e){clearTimeout(tm);return null}}
 async function lookupIng(x){const names=[x];let desc='';const info=await cdb('search.php?i='+encodeURIComponent(x));
@@ -1267,12 +1269,12 @@ function conv(x){const ing=[];for(let i=1;i<=15;i++){const nm=x['strIngredient'+
  const txt2=ing.map(i=>i[2]).join(' ').toLowerCase();
  const k=/blue curacao|blue/.test(txt2)?'#2fa8e0':/grenadine|cherry|cranberr|strawberr|raspberr/.test(txt2)?'#d8233f':/midori|melon|green|lime|mint|apple/.test(txt2)?'#9ad45a':/coffee|kahlua|chocolate|cola|baileys|cream/.test(txt2)?'#8a5a3a':/orange|peach|pineapple|mango/.test(txt2)?'#ffa64a':'#f0c060';
  const st=(x.strInstructions||'').split(/(?<=[.!])\s+/).map(clean).filter(Boolean);
- return{al:!/non/i.test(x.strAlcoholic||''),n:clean(x.strDrink),c,g,k,t:Math.max(2,st.length),ing,st:st.length?st:['Mix and serve.'],thumb:x.strDrinkThumb||'',db:true}}
+ return{vid:okYT(x.strVideo),al:!/non/i.test(x.strAlcoholic||''),n:clean(x.strDrink),c,g,k,t:Math.max(2,st.length),ing,st:st.length?st:['Mix and serve.'],thumb:x.strDrinkThumb||'',db:true}}
 const keyI=d=>new Set(d.ing.filter(i=>!i[3]&&!BASIC.test(i[2])).map(i=>stem(nz(i[2]).trim().split(' ').filter(w=>!/^(juice|syrup|fresh|white|light|dark|gold|golden|blanco|liqueur|soda|water)$/.test(w)).pop()||'')).filter(Boolean));
 function sameAs(x){const a=keyI(x);if(a.size<2)return null;let best=null,bs=0;for(const d of D){const b=keyI(d);const inter=[...a].filter(v=>b.has(v)).length,sc=inter/new Set([...a,...b]).size;if(sc>bs){bs=sc;best=d}}return bs>=.75?best:null}
 function dbAnswer(list,L){DBC=list;const d=list[0];const same=sameAs(d);
  if(same&&L&&L.pretty){LEARN[nz(L.pretty).trim()]=same.n;saveLearn();return `<p>“${L.pretty}” is the same drink as our <b>${same.n}</b> — I'll remember that name.</p>${recipeHTML(same)}${card(same,[],L.Q?L.Q.n:0)}`+qr()}
- return `<p>I found it in an online drink database:</p>${d.thumb?`<img src="${d.thumb}/small" alt="" style="width:140px;height:140px;border-radius:14px;object-fit:cover" loading="lazy" onerror="this.remove()">`:''}${recipeHTML(d)}<div class="qr"><button data-savedb="0">+ Save “${d.n}” to My recipes</button></div>${list.length>1?`<p>Also found:</p><div class="qr">${list.slice(1).map((x,i)=>`<button data-showdb="${i+1}">${x.n}</button>`).join('')}</div>`:''}<p style="font-size:12px;color:var(--mut)">Recipe from TheCocktailDB.com. Amounts converted to oz.</p>`+qr()}
+ return `<p>I found it in an online drink database:</p>${d.thumb?`<img src="${d.thumb}/small" alt="" style="width:140px;height:140px;border-radius:14px;object-fit:cover" loading="lazy" onerror="this.remove()">`:''}${recipeHTML(d)}<div class="qr"><button data-savedb="0">+ Save “${d.n}” to My recipes</button><a class="web" href="${d.vid||'https://www.youtube.com/results?search_query='+encodeURIComponent('how to make a '+d.n)}" target="_blank" rel="noopener">▶ ${d.vid?'Watch the video':'Watch how on YouTube'}</a></div>${list.length>1?`<p>Also found:</p><div class="qr">${list.slice(1).map((x,i)=>`<button data-showdb="${i+1}">${x.n}</button>`).join('')}</div>`:''}<p style="font-size:12px;color:var(--mut)">Recipe from TheCocktailDB.com. Amounts converted to oz.</p>`+qr()}
 function card(d,miss,N){return `<button class="pick" data-pick="${D.indexOf(d)}" data-pn="${N||''}"><span class="ic" style="background:color-mix(in srgb,${d.k} 30%,var(--card))">${svg(d)}</span><span><b>${d.n}</b><small>${miss.length?'Needs '+miss.slice(0,2).join(', ').toLowerCase():N?`Batch for ${N}`:C[d.c]+' · '+d.t+' min'}</small></span><span class="go">Open ›</span></button>`}
 function qr(){const o=age==='no'?['Something sweeter','Hot drink','Surprise me']:['Something stronger','No-alcohol option','Surprise me'];return `<div class="qr">${o.map(x=>`<button data-q="${x==='Surprise me'?x:lastQ+' '+x.replace('Something ','').replace(' option','')}">${x}</button>`).join('')}</div>`}
 $('askb').onclick=openAI;
@@ -1317,7 +1319,7 @@ function renderAdd(){const prev={n:'',g:F.g,k:F.k,ing:[],st:[],c:F.c};
   const n=clean(F.n),ing=F.ing.filter(r=>clean(r.n)).map(r=>{const a=r.u==='taste'?null:parseAmt(r.a);return[a,r.u==='taste'||a==null?'':r.u,clean(r.n)]}),stp=F.st.split('\n').map(clean).filter(Boolean);
   ferr=!n?'Give your drink a name.':!ing.length?'Add at least one ingredient.':!stp.length?'Add at least one step.':'';
   if(ferr){renderAdd();$('pan').querySelector('.err').scrollIntoView({block:'center'});return}
-  const d={id:FE?FE.id:'m'+Date.now(),al:F.al||undefined,n,c:F.c,g:F.g,k:F.k,t:Math.max(2,stp.length),ing,st:stp,tip:clean(F.tip)||undefined};
+  const d={id:FE?FE.id:'m'+Date.now(),al:F.al||undefined,vid:okYT(F.vid||(FE&&FE.vid))||undefined,n,c:F.c,g:F.g,k:F.k,t:Math.max(2,stp.length),ing,st:stp,tip:clean(F.tip)||undefined};
   if(FE){const i=MINE.findIndex(x=>x.id===FE.id);if(i>=0)MINE[i]=d}else MINE.push(d);saveMine();
   if(age==='no'&&alc(d)){ferr='';rebuild();back();return}
   rebuild();st.cat=-4;drawCats();draw();
