@@ -49,6 +49,15 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 ## Built in
 
+- Splash screen with "Created by Jason Chaplinski"
+- Watch-how video links (YouTube) and a pour meter on every recipe
+- Bartender mode: one big step at a time, shake timer, screen stays on
+- My Bar: saved bottles, "what to buy next", "almost there" drinks
+- Party mode: pitcher amounts for any number of guests plus a shopping list
+- Flavor finder: mood presets and sweet/sour/strong/fizzy sliders
+- Seasonal picks and a shareable "I made a…" picture
+- iPhone install guide (Add to Home Screen) shown once on iPhone, and from the footer
+
 - An age check on first open: 21+ sees all 33 drinks, under 21 sees the 9 alcohol-free ones. Change it in the footer.
 - No accounts, no tracking, no ads. Favorites and settings stay on each person's phone.
 - "Drink responsibly" note in the footer.

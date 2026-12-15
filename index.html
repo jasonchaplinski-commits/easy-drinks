@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Easy Drinks</title>
-<meta name="claude:search" content="A simple installable drink recipe app with cocktails, shots, mocktails, coffee drinks and smoothies. Search or browse by category, pick what you have on hand to see what you can make, then open a recipe to scale servings, switch oz and ml, and tick off ingredients and steps. Each drink shows a drawn glass in its color on a deep cherry and blush bar-style design. Like a bartender's recipe book or cocktail guide.">
+<meta name="claude:search" content="A simple installable drink recipe app with video how-tos, a bartender step mode with shake timer, party pitcher batching, a flavor finder, a saved home bar, and cocktails, shots, mocktails, coffee drinks and smoothies. Search or browse by category, pick what you have on hand to see what you can make, then open a recipe to scale servings, switch oz and ml, and tick off ingredients and steps. Each drink shows a drawn glass in its color on a deep cherry and blush bar-style design. Like a bartender's recipe book or cocktail guide.">
 <meta name="description" content="Easy drink recipes — cocktails, shots, mocktails, coffee and smoothies. Scale servings, switch oz/ml, and see what you can make with what you have.">
 <meta name="theme-color" content="#4a0a1d">
 <meta property="og:title" content="Easy Drinks">
@@ -93,10 +93,44 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 </style>
 <section class="wrap have">
  <details id="hv">
-  <summary><span>What can I make with what I have?</span><b id="hc">0 picked</b></summary>
+  <summary><span>My Bar · what can I make?</span><b id="hc">0 picked</b></summary>
+  <div id="mb"></div>
+  <p class="mbh">Tap what you have at home. It stays saved on this phone.</p>
   <div class="ing" id="ing"></div>
   <div class="hrow"><button id="hclr">Clear all</button><span id="hmsg" style="color:var(--mut);font-size:14px;align-self:center"></span></div>
  </details>
+</section>
+
+<style>
+.mbh{margin:0 0 6px;color:var(--mut);font-size:14px}
+#mb{display:grid;gap:12px;padding:2px 0 14px}
+#mb:empty{display:none}
+.mbn{display:flex;align-items:center;gap:12px}
+.mbn b{font-family:Shrikhand,serif;font-weight:400;font-size:50px;line-height:1;color:light-dark(#6b0f2a,#ffd2dc)}
+.mbn span{font-weight:700;font-size:17px}
+.buy{background:var(--acc);color:#2a0710;border-radius:18px;padding:14px 16px;display:grid;gap:6px}
+.buy small{font-weight:700;color:#6b4a00}
+.buy div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.buy h4{margin:0;font-size:21px}
+.buy p{margin:0;font-size:14px}
+.buy button{justify-self:start;background:#2a0710;color:var(--acc);border:0;border-radius:999px;padding:0 14px;min-height:40px;font-weight:700}
+.alm{display:grid;gap:8px}
+.alm h4{margin:4px 0 0;font-size:16px}
+.alm button{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:0;border-radius:14px;padding:0 14px;min-height:48px;text-align:left;font-weight:700}
+.alm button span{color:light-dark(#a01d2c,#ff9aa8);font-weight:500;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px auto 0}
+.tile{display:flex;align-items:center;gap:14px;border:0;border-radius:20px;padding:14px 16px;text-align:left;min-height:96px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile small{display:block;font-weight:700;font-size:12px}
+.tile b{display:block;font-family:Shrikhand,serif;font-weight:400;font-size:24px;line-height:1.1}
+.tile span{font-size:13px}
+.tile svg{flex:none}
+.seas{color:#f3f7ee}.seas small{color:var(--acc)}
+.ffl{background:var(--acc);color:#2a0710}.ffl small{color:#6b4a00}
+</style>
+<section class="wrap tiles">
+ <button class="tile seas" id="seas"></button>
+ <button class="tile ffl" id="ffb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M6 12h36M6 24h36M6 36h36" stroke="#2a0710" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="12" r="5" fill="#6b0f2a"/><circle cx="32" cy="24" r="5" fill="#6b0f2a"/><circle cx="22" cy="36" r="5" fill="#6b0f2a"/></svg><span><small>Not sure what you want?</small><b>Flavor finder</b><span>Sweet, sour, strong or fizzy — pick and match.</span></span></button>
 </section>
 
 <style>
@@ -141,7 +175,7 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 </style>
 <footer>
  <div class="wrap">
-  <div><b>Easy Drinks</b>Made by Jason Chaplinski.</div>
+  <div><b>Easy Drinks</b>Created by Jason Chaplinski. <button id="howi">How to install</button></div>
   <div><b>Drink responsibly</b>Never drink and drive. Know your limit, and keep water on hand.</div>
   <div><b>Your privacy</b>No sign-up, no tracking. Favorites and settings stay on your device.</div>
   <div><b>Age setting</b><span id="agl"></span> <button id="agc">Change</button></div>
@@ -192,6 +226,100 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 .cp{margin-top:16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
 </style>
 <div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Recipe"><div class="pan" id="pan"></div></div>
+
+<style>
+.vid{position:relative;display:block;height:190px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 30% 70%,var(--k),transparent 60%),linear-gradient(150deg,#2a0510,#6b0f2a);color:#ffe9e2;text-decoration:none}
+.vid svg.g{position:absolute;left:18px;bottom:8px;height:150px;width:auto;color:#ffe9e2;opacity:.9}
+.vid .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 8px 20px #0008}
+.vid .vl{position:absolute;right:14px;bottom:12px;font-weight:700;font-size:14px;max-width:55%;text-align:right}
+.vid .yt{position:absolute;right:12px;top:12px;font-size:12px;font-weight:700;background:#0008;border-radius:6px;padding:3px 8px}
+.tch{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tch a{font-size:14px;font-weight:700;text-decoration:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:0 13px;min-height:40px;display:flex;align-items:center}
+.vh{margin:4px 0 8px;color:var(--mut);font-size:14px}
+.pmw{display:flex;gap:16px;align-items:flex-start}
+.pm{flex:none;width:84px;text-align:center;font-size:12px;font-weight:700;color:light-dark(#6b0f2a,#ffd2dc);position:sticky;top:8px}
+.pm svg{width:84px;height:105px;color:var(--ink)}
+.pmw .li{flex:1}
+.party{background:var(--card);border-radius:18px;padding:12px 14px;margin-top:14px;border:1.5px solid var(--line)}
+.party label.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.party input[type=checkbox]{width:44px;height:26px;accent-color:#6b0f2a}
+.pr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.shop span{background:var(--acc);color:#2a0710;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.acts button{min-height:52px;border-radius:999px;font-weight:700;font-size:16px;border:1.5px solid var(--line);background:var(--card)}
+.acts .pri{background:var(--acc);border:0;color:#2a0710;box-shadow:0 4px 0 #b88710}
+.fq{display:grid;gap:8px;margin:14px 0}
+.fq label{display:grid;grid-template-columns:70px minmax(0,1fr) 72px;gap:10px;align-items:center;font-weight:700}
+.fq input{width:100%;accent-color:#6b0f2a;height:30px}
+.fq span{font-weight:500;color:var(--mut);font-size:13px;text-align:right}
+.moods{display:flex;gap:8px;flex-wrap:wrap}
+.moods button{min-height:42px;border-radius:999px;padding:0 16px;border:1.5px solid #ffffff44;background:#ffffff12;color:#ffe9e2;font-weight:500}
+.moods button[aria-pressed=true]{background:var(--acc);color:#2a0710;border-color:var(--acc);font-weight:700}
+.fr{display:grid;gap:10px}
+.fr button{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:8px 14px 8px 8px;text-align:left}
+.fr .ic{width:64px;height:72px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--ink)}
+.fr .ic svg{height:62px}
+.fr b{font-size:16px;display:block}
+.fr small{color:var(--mut)}
+.fr em{margin-left:auto;font-style:normal;font-weight:700;color:light-dark(#6b0f2a,#ffd2dc)}
+.bm{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;gap:16px;padding:max(20px,env(safe-area-inset-top)) 22px 24px;color:#ffe9e2;background:radial-gradient(ellipse 80% 50% at 50% 38%,#8a1636 0,#4a0a1d 55%,#2a0510 100%);overflow:auto}
+.bm.on{display:flex}
+.bm .in{max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px;flex:1}
+.bmt{display:flex;justify-content:space-between;align-items:center}
+.bmt button{background:none;border:0;color:#ffe9e2;font-weight:500;min-height:44px;font-size:16px}
+.bmt span{font-size:13px;background:#ffffff18;border-radius:999px;padding:5px 12px}
+.bars{display:flex;gap:6px}
+.bars i{flex:1;height:6px;border-radius:3px;background:#ffffff30}
+.bars i.on{background:var(--acc)}
+.bm h2{font-size:clamp(32px,8vw,46px);color:#fff;line-height:1.1}
+.bm p{margin:0;color:#f8cdd6}
+.ring{position:relative;width:220px;height:220px;align-self:center;border:0;background:none;color:#fff;padding:0}
+.ring svg{width:220px;height:220px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Shrikhand,serif;font-weight:400;font-size:42px}
+.ring small{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:13px;color:#f8cdd6}
+.bmb{margin-top:auto;display:flex;gap:12px}
+.bmb button{min-height:60px;border-radius:999px;font-size:18px;font-weight:700}
+.bmb .bk{flex:none;width:110px;border:1.5px solid #ffe9e288;background:transparent;color:#ffe9e2}
+.bmb .nx{flex:1;border:0;background:var(--acc);color:#2a0710;box-shadow:0 4px 0 #b88710}
+#splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#ffe9e2;background:radial-gradient(ellipse 75% 45% at 50% 40%,#c2305a 0,#8a1636 40%,#4a0a1d 75%,#2a0510 100%);transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .ic{width:150px;height:150px;border-radius:36px;background:radial-gradient(circle at 50% 35%,#c2305a,#7a1430 55%,#3a0816);box-shadow:0 20px 50px #0009;display:grid;place-items:center;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+#splash h1{margin:30px 0 0;font-size:clamp(44px,12vw,60px);color:#fff;text-shadow:0 3px 0 #2a0510}
+#splash h1 em{font-style:normal;color:var(--acc)}
+#splash p{margin:10px 0 0;color:#f8cdd6;font-size:17px}
+#splash .by{position:absolute;bottom:max(30px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#e6b3bf;line-height:1.6}
+#splash .by span{font-size:11px;color:#c48a98}
+.ios{position:fixed;inset:0;z-index:25;display:none;align-items:flex-end;justify-content:center;background:#0007;padding:12px 12px max(24px,env(safe-area-inset-bottom))}
+.ios.on{display:flex}
+.ios .bx{background:var(--bg);color:var(--ink);border-radius:26px;padding:20px;width:min(480px,100%);display:grid;gap:12px;box-shadow:0 20px 50px #000a}
+.ios .hd{display:flex;gap:12px;align-items:center}
+.ios .hd img{width:58px;height:58px;border-radius:14px;flex:none}
+.ios h2{font-size:24px;color:light-dark(#6b0f2a,#ffd2dc)}
+.ios .st{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px}
+.ios .st i{width:32px;height:32px;border-radius:50%;background:#4a0a1d;color:#ffe9e2;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.ios .st span{flex:1}
+.ios button.ok2{min-height:50px;border-radius:999px;border:0;background:var(--acc);color:#2a0710;font-weight:700;font-size:16px}
+.ios small{color:var(--mut)}
+.shv{position:fixed;inset:0;z-index:26;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000c;padding:20px;color:#fff;text-align:center}
+.shv.on{display:flex}
+.shv img{max-width:min(360px,90vw);max-height:65vh;border-radius:18px}
+.shv a,.shv button{min-height:48px;border-radius:999px;padding:0 22px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.shv a{background:var(--acc);color:#2a0710}
+.shv button{background:transparent;border:1.5px solid #fff8;color:#fff}
+</style>
+<div class="bm" id="bm" role="dialog" aria-modal="true" aria-label="Bartender mode"><div class="in" id="bmi"></div></div>
+<div class="ios" id="ios" role="dialog" aria-modal="true" aria-labelledby="iosh"><div class="bx">
+ <div class="hd"><img src="apple-touch-icon.png" alt=""><div><h2 id="iosh">Get the app on your iPhone</h2><small>Free. No App Store needed.</small></div></div>
+ <div class="st"><i>1</i><span>Tap the <b>Share</b> button in Safari</span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" stroke="#0a84ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10H5v11h14V10h-2" stroke="#0a84ff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+ <div class="st"><i>2</i><span>Scroll down and tap <b>Add to Home Screen</b></span></div>
+ <div class="st"><i>3</i><span>Tap <b>Add</b>. The icon shows up with your other apps.</span></div>
+ <small>On Android: tap the ⋮ menu in Chrome, then <b>Add to Home screen</b> or <b>Install app</b>.</small>
+ <button class="ok2" id="iosok">Got it</button>
+</div></div>
+<div class="shv" id="shv" role="dialog" aria-modal="true" aria-label="Share picture"><img id="shi" alt="Share picture of your drink"><p>Long-press the picture to save or share it.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a id="shd" download="easy-drinks.png" href="#">Save picture</a><button id="shx">Close</button></div></div>
+<div id="splash" aria-hidden="true"><div class="ic"><svg viewBox="0 0 80 100" width="104" height="130" aria-hidden="true"><path d="M18 30h44L40 54z" fill="#ff5a8a"/><rect x="18" y="30" width="44" height="2.5" fill="#fff" opacity=".4"/><path d="M10 22h60L40 58zM40 58v28M27 88h26" stroke="#ffe9e2" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(66 22)"><circle r="11" fill="#ffc93c"/><circle r="8.2" fill="#fff3a0"/></g></svg></div><h1>Easy <em>Drinks</em></h1><p>Pick a drink. Follow the steps.</p><div class="by">Created by Jason Chaplinski<br><span>© 2026 · Please drink responsibly</span></div></div>
 
 <script>
 {
@@ -301,10 +429,10 @@ $('hclr').addEventListener('click',()=>{st.have.clear();save();drawHave();draw()
 
 function draw(){
  const q=st.q.trim().toLowerCase();
- let L=D.filter(d=>(st.cat===-1||(st.cat===-2?st.favs.has(d.n):d.c===st.cat))&&(!q||(d.n+' '+d.ing.map(i=>i[2]).join(' ')+' '+C[d.c]).toLowerCase().includes(q)));
+ let L=D.filter(d=>(st.cat===-1||(st.cat===-2?st.favs.has(d.n):st.cat===-3?SEAS().l.includes(d.n):d.c===st.cat))&&(!q||(d.n+' '+d.ing.map(i=>i[2]).join(' ')+' '+C[d.c]).toLowerCase().includes(q)));
  const using=st.have.size>0;
  if(using)L=L.slice().sort((a,b)=>missing(a).length-missing(b).length);
- $('lt').textContent=st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':C[st.cat];
+ $('lt').textContent=st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':st.cat===-3?SEAS().t:C[st.cat];drawMB();
  $('ln').textContent=L.length+' drink'+(L.length===1?'':'s');
  const ready=D.filter(d=>!missing(d).length).length;
  $('hmsg').textContent=using?`You can make ${ready} drink${ready===1?'':'s'} right now.`:'Tap what you have — drinks you can make float to the top.';
@@ -317,30 +445,157 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)op
 $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 
 // detail sheet
-let cur=0,sv=1;
-function open(i){cur=i;sv=1;render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
-function close(){$('sh').classList.remove('on');document.body.style.overflow='';draw()}
-function render(){const d=D[cur],f=st.favs.has(d.n);
+let cur=0,sv=1,P=false,pg=8,pe=1,mode='r';
+function open(i){mode='r';cur=i;sv=1;P=false;render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
+function close(){mode='r';$('sh').classList.remove('on');document.body.style.overflow='';draw()}
+function render(){if(mode==='ff')return renderFF();const d=D[cur],f=st.favs.has(d.n),a=alc(d);
+ const N=P?pg*pe:sv,q=encodeURIComponent;
+ const T=a?['The Educated Barfly','How to Drink','Steve the Bartender']:[];
  $('pan').innerHTML=`<div class="ph" style="background:radial-gradient(ellipse 55% 90% at 18% 75%,color-mix(in srgb,${d.k} 80%,#fff) 0,${d.k} 35%,transparent 75%),#4a0a1d">${svg(d)}<div><h2>${d.n}</h2><p>${C[d.c]} · ${d.t} min · ${d.ing.length} ingredients</p></div>
  <button class="fav" id="fv" aria-pressed="${f}">${f?'★ Saved':'☆ Save'}</button><button class="x" id="xx" aria-label="Close">✕</button></div>
- <div class="bd"><div class="ctl"><div class="step"><button id="mn" aria-label="Fewer servings">−</button><b>${sv} serving${sv>1?'s':''}</b><button id="pl" aria-label="More servings">+</button></div>
+ <div class="bd">
+ <div class="acts"><button class="pri" id="bmo">Bartender mode</button><button id="shr">Share a picture</button></div>
+ <div class="party"><label class="sw">Party mode · make a pitcher<input type="checkbox" id="pt" ${P?'checked':''}></label>
+ ${P?`<div class="pr"><div class="step"><button id="gm" aria-label="Fewer guests">−</button><b>${pg} guests</b><button id="gp" aria-label="More guests">+</button></div>
+ <div class="seg">${[1,2,3].map(n=>`<button data-e="${n}" aria-pressed="${pe===n}">${n} each</button>`).join('')}</div></div>`:''}</div>
+ <div class="ctl">${P?'':`<div class="step"><button id="mn" aria-label="Fewer servings">−</button><b>${sv} serving${sv>1?'s':''}</b><button id="pl" aria-label="More servings">+</button></div>`}
  <div class="seg"><button data-u="oz" aria-pressed="${st.unit==='oz'}">oz</button><button data-u="ml" aria-pressed="${st.unit==='ml'}">ml</button></div></div>
- <h3>Ingredients</h3><ul class="li">${d.ing.map(i=>`<li><label><input type="checkbox"><span class="a">${amt(i,sv)}</span><span>${i[2]}${i[3]?' <span class="o">optional</span>':''}${st.have.size&&!i[3]&&!st.have.has(i[2])?' <span class="o" style="color:#c0242c">· need</span>':''}</span></label></li>`).join('')}</ul>
+ <h3>${P?`Batch for ${N} drinks`:'Ingredients'}</h3>
+ <div class="pmw"><div class="pm" id="pm">${meter(d,0)}<div id="pmt">0 of ${d.ing.length} poured</div></div>
+ <ul class="li">${d.ing.map(i=>`<li><label><input type="checkbox" class="ck"><span class="a">${P?bamt(i,N):amt(i,sv)}</span><span>${i[2]}${i[3]?' <span class="o">optional</span>':''}${st.have.size&&!i[3]&&!st.have.has(i[2])?' <span class="o" style="color:#c0242c">· need</span>':''}</span></label></li>`).join('')}
+ ${P&&water(d)?`<li><label><input type="checkbox" class="ck"><span class="a">${cups(water(d)*N)}</span><span>Cold water <span class="o">stands in for shaking with ice</span></span></label></li>`:''}</ul></div>
+ ${P?`<h3>Shopping list</h3><div class="shop">${shopping(d,N).map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+ <h3>Watch how</h3>
+ <a class="vid" style="--k:${d.k}" href="https://www.youtube.com/results?search_query=${q('how to make a '+d.n)}" target="_blank" rel="noopener">${svg(d).replace('<svg ','<svg class="g" ')}<span class="yt">YouTube</span><span class="pb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a0710"/></svg></span><span class="vl">How to make a ${d.n}</span></a>
+ ${T.length?`<p class="vh">Or pick a teacher:</p><div class="tch">${T.map(t=>`<a href="https://www.youtube.com/results?search_query=${q(t+' '+d.n)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`:''}
  <h3>Steps</h3><ol class="sl">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol>
  ${d.tip?`<div class="tip"><b>Tip:</b> ${d.tip}</div>`:''}
- <button class="cp" id="cp">Copy shopping list</button></div>`;
+ <button class="cp" id="cp">${P?'Send shopping list':'Copy ingredient list'}</button></div>`;
  $('xx').onclick=close;
  $('fv').onclick=()=>{f?st.favs.delete(d.n):st.favs.add(d.n);save();render()};
- $('mn').onclick=()=>{if(sv>1){sv--;render()}};
- $('pl').onclick=()=>{if(sv<12){sv++;render()}};
- $('pan').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.unit=b.dataset.u;save();render()});
+ if(!P){$('mn').onclick=()=>{if(sv>1){sv--;render()}};$('pl').onclick=()=>{if(sv<12){sv++;render()}}}
+ else{$('gm').onclick=()=>{if(pg>2){pg-=pg>20?5:1;render()}};$('gp').onclick=()=>{if(pg<100){pg+=pg>=20?5:1;render()}};
+  $('pan').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{pe=+b.dataset.e;render()})}
+ $('pt').onchange=e=>{P=e.target.checked;render()};
+ $('pan').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{st.unit=b.dataset.u;save();render()});
  $('pan').querySelectorAll('.sl li').forEach(li=>li.onclick=()=>li.classList.toggle('d'));
- $('cp').onclick=async()=>{const txt=d.n+' ('+sv+' serving'+(sv>1?'s':'')+')\n'+d.ing.map(i=>'- '+amt(i,sv)+' '+i[2]).join('\n');
+ const cks=[...$('pan').querySelectorAll('.ck')];
+ cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('pm').firstElementChild.outerHTML=meter(d,n/cks.length);$('pmt').textContent=n===cks.length?'Ready to mix!':`${n} of ${cks.length} poured`});
+ $('pmt').textContent=`0 of ${cks.length} poured`;
+ $('bmo').onclick=()=>openBM(d);
+ $('shr').onclick=()=>shareCard(d);
+ $('cp').onclick=async()=>{const txt=P?`${d.n} party batch (${N} drinks)\n`+d.ing.map(i=>'- '+bamt(i,N)+' '+i[2]).join('\n')+`\n\nShopping list:\n`+shopping(d,N).map(x=>'- '+x).join('\n'):d.n+' ('+sv+' serving'+(sv>1?'s':'')+')\n'+d.ing.map(i=>'- '+amt(i,sv)+' '+i[2]).join('\n');
+  try{if(P&&navigator.share){await navigator.share({title:d.n+' shopping list',text:txt});return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copied ✓'}catch(e){$('cp').textContent='Copy not allowed here'}};
 }
 $('sh').addEventListener('click',e=>{if(e.target===$('sh'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('on'))close()});
 $('rand').addEventListener('click',()=>open(Math.floor(Math.random()*D.length)));
+
+// ---------- pour meter ----------
+const BOT={rocks:88,highball:90,coupe:48,martini:54,shot:90,mug:88,wine:47,tall:90};
+function meter(d,fr){const g=GL[d.g],id='m'+(++uid),b=BOT[d.g],y=b-(b-g.y)*fr;
+ return `<svg viewBox="0 0 80 100" aria-hidden="true"><defs><clipPath id="${id}"><path d="${g.l}"/></clipPath></defs><rect x="0" y="${y}" width="80" height="${100-y}" fill="${d.k}" clip-path="url(#${id})" style="transition:y .3s"/>${fr>0&&fr<1?`<rect x="0" y="${y}" width="80" height="2.5" fill="#fff" opacity=".6" clip-path="url(#${id})"/>`:''}<path d="${g.o}" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+
+// ---------- party math ----------
+const FR8={.125:'⅛',.25:'¼',.375:'⅜',.5:'½',.625:'⅝',.75:'¾',.875:'⅞'};
+function cups(oz){if(st.unit==='ml'){const ml=oz*29.57;return ml>=1000?(Math.round(ml/100)/10)+' liters':Math.round(ml/10)*10+' ml'}
+ if(oz<4)return fmt(Math.round(oz*4)/4)+' oz';const c=Math.round(oz/8*8)/8,w=Math.floor(c),f=c-w;return (w?w:'')+(FR8[f]||'')+(c>1?' cups':' cup')}
+function bamt(i,N){const[a,u]=i;if(a==null)return 'To taste';if(u==='oz')return cups(a*N);
+ if(u==='cup'){const c=a*N;return c>=16?(Math.round(c/16*4)/4)+' gallons':fmt(Math.round(c*4)/4)+(c>1?' cups':' cup')}
+ if(u==='tbsp'&&a*N>=4)return fmt(Math.round(a*N/16*4)/4)+' cup';
+ return amt(i,N)}
+const water=d=>/shake|stir/i.test(d.st.join(' '))&&!/blend|top with|top it/i.test(d.st.join(' '))?d.ing.filter(i=>i[1]==='oz').reduce((s,i)=>s+i[0],0)*.2:0;
+function shopping(d,N){const L=[];for(const i of d.ing){if(i[3])continue;const[a,u,n]=i,t=a*N;
+ if(BOOZE.test(n)&&u==='oz'){const b=t<=12.7&&/liqueur|vermouth|schnapps|campari|aperol/i.test(n)?'1 small bottle':Math.ceil(t/25.4)+' bottle'+(Math.ceil(t/25.4)>1?'s':'');L.push(`${b} ${n.toLowerCase()} (${b.includes('small')?'375':'750'} ml)`)}
+ else if(/lime juice/i.test(n))L.push(`About ${Math.ceil(t)} limes`);
+ else if(/lemon juice/i.test(n))L.push(`About ${Math.ceil(t/1.5)} lemons`);
+ else if(/bitters|sauce/i.test(n))L.push(`1 bottle ${n.toLowerCase()}`);
+ else if(u==='oz'&&t>=34)L.push(`${Math.ceil(t/67.6)} × 2-liter ${n.toLowerCase()}`);
+ else L.push(`${bamt(i,N)} ${n.toLowerCase()}`)}
+ if(d.c!==3)L.push(`${Math.max(1,Math.ceil(N/10))} bag${N>10?'s':''} of ice`);return L}
+
+// ---------- bartender mode ----------
+let bi=0,bd=null,tmr=null,tleft=0,tlen=0,wl=null;
+function secs(t){const m=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*seconds/i);if(m)return +m[1];if(/shake/i.test(t))return 15;return 0}
+async function openBM(d){bd=d;bi=0;$('bm').classList.add('on');drawBM();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+function closeBM(){stopT();$('bm').classList.remove('on');try{wl&&wl.release()}catch(e){}wl=null}
+function stopT(){clearInterval(tmr);tmr=null}
+function drawBM(){const d=bd,n=d.st.length,t=d.st[bi],s=secs(t);stopT();tlen=s;tleft=s;
+ $('bmi').innerHTML=`<div class="bmt"><button id="bmx">✕ Exit</button><span>${wl?'Screen stays on':'Bartender mode'}</span></div>
+ <div class="bars">${d.st.map((_,i)=>`<i class="${i<=bi?'on':''}"></i>`).join('')}</div>
+ <p>${d.n} · Step ${bi+1} of ${n}</p><h2>${t}</h2>
+ ${s?`<button class="ring" id="rg" aria-label="Start ${s} second timer">${ring(1)}<b id="rt">0:${String(s).padStart(2,'0')}</b><small id="rs">Tap to start timer</small></button>`:''}
+ ${bi===n-1&&d.tip?`<p><b>Tip:</b> ${d.tip}</p>`:''}
+ <div class="bmb"><button class="bk" id="bmp" ${bi?'':'disabled style="opacity:.4"'}>Back</button><button class="nx" id="bmn">${bi===n-1?'Done — cheers!':'Next step'}</button></div>`;
+ $('bmx').onclick=closeBM;$('bmp').onclick=()=>{if(bi){bi--;drawBM()}};$('bmn').onclick=()=>{if(bi<n-1){bi++;drawBM()}else closeBM()};
+ if(s)$('rg').onclick=()=>{if(tmr){stopT();$('rs').textContent='Paused · tap to go on';return}$('rs').textContent='Tap to pause';
+  tmr=setInterval(()=>{tleft--;$('rt').textContent='0:'+String(Math.max(0,tleft)).padStart(2,'0');$('rg').firstElementChild.outerHTML=ring(tleft/tlen);
+   if(tleft<=0){stopT();$('rs').textContent='Done!';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}beep()}},1000)};
+}
+function ring(f){const c=2*Math.PI*96;return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#ffffff1c" stroke-width="16"/><circle cx="110" cy="110" r="96" fill="none" stroke="#ffc93c" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 110 110)"/></svg>`}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+document.addEventListener('keydown',e=>{if($('bm').classList.contains('on')){if(e.key==='Escape')closeBM();if(e.key==='ArrowRight')$('bmn')?.click();if(e.key==='ArrowLeft')$('bmp')?.click()}});
+
+// ---------- seasons ----------
+function SEAS(){const m=new Date().getMonth();
+ if(m===11)return{t:'Holiday drinks',k:'#1f4a34',l:['Cranberry Spritz','Hot Toddy','Irish Coffee','Hot Chocolate','White Russian','Espresso Martini']};
+ if(m<=1)return{t:'Cozy winter drinks',k:'#3a1f4a',l:['Hot Toddy','Irish Coffee','Hot Chocolate','Old Fashioned','Espresso Martini','White Russian']};
+ if(m<=4)return{t:'Spring sippers',k:'#2f5f3a',l:['Aperol Spritz','Paloma','Gin & Tonic','Arnold Palmer','Strawberry Banana Smoothie','Cranberry Spritz']};
+ if(m<=7)return{t:'Summer coolers',k:'#0f5f6b',l:['Margarita','Mojito','Piña Colada','Paloma','Virgin Mojito','Tropical Green Smoothie','Arnold Palmer']};
+ return{t:'Fall favorites',k:'#7a3a12',l:['Old Fashioned','Whiskey Sour','Hot Toddy','Moscow Mule','Iced Latte','Hot Chocolate']}}
+function drawSeas(){const S=SEAS(),l=S.l.filter(n=>D.some(d=>d.n===n)),f=D.find(d=>d.n===l[0]);
+ $('seas').style.background=S.k;$('seas').innerHTML=`${f?svg(f).replace('<svg ','<svg width="58" height="72" style="color:#f3f7ee" '):''}<span><small>This season</small><b>${S.t}</b><span>${l.slice(0,3).join(' · ')}</span></span>`}
+$('seas').onclick=()=>{st.cat=-3;st.q='';$('q').value='';drawCats();draw();$('lt').scrollIntoView({behavior:'smooth',block:'start'})};
+
+// ---------- my bar ----------
+function drawMB(){if(!st.have.size){$('mb').innerHTML='';return}
+ const ready=D.filter(d=>!missing(d).length).length,cnt={};
+ for(const d of D){const m=missing(d);if(m.length===1)(cnt[m[0]]=cnt[m[0]]||[]).push(d.n)}
+ const best=Object.entries(cnt).sort((a,b)=>b[1].length-a[1].length)[0];
+ const alm=D.filter(d=>missing(d).length===1).slice(0,4);
+ $('mb').innerHTML=`<div class="mbn"><b>${ready}</b><span>drink${ready===1?'':'s'} you can make right now</span></div>
+ ${best?`<div class="buy"><small>What to buy next</small><div><h4>${best[0]}</h4><b>+${best[1].length} drink${best[1].length>1?'s':''}</b></div><p>Unlocks ${best[1].slice(0,4).join(', ')}${best[1].length>4?' and more':''}.</p><button data-add="${best[0]}">I have it now</button></div>`:''}
+ ${alm.length?`<div class="alm"><h4>Almost there · need 1 thing</h4>${alm.map(d=>`<button data-n="${D.indexOf(d)}">${d.n}<span>need ${missing(d)[0].toLowerCase()}</span></button>`).join('')}</div>`:''}`}
+$('mb').addEventListener('click',e=>{const a=e.target.closest('[data-add]'),n=e.target.closest('[data-n]');
+ if(a){st.have.add(a.dataset.add);save();drawHave();draw()}else if(n)open(+n.dataset.n)});
+
+// ---------- flavor finder ----------
+const FL={'Margarita':[4,8,7,0],'Old Fashioned':[4,0,9,0],'Mojito':[6,7,5,7],'Moscow Mule':[5,5,5,8],'Whiskey Sour':[5,8,6,0],'Martini':[1,0,10,0],'Cosmopolitan':[6,6,6,0],'Daiquiri':[5,8,6,0],'Paloma':[5,6,5,8],'Gin & Tonic':[3,3,5,9],'Negroni':[4,1,8,0],'Aperol Spritz':[5,3,3,9],'Espresso Martini':[6,0,7,0],'White Russian':[8,0,6,0],'Bloody Mary':[1,5,4,0],'Rum & Coke':[7,1,4,8],'Screwdriver':[7,4,4,0],'Long Island Iced Tea':[6,5,9,4],'Piña Colada':[9,2,4,0],'Lemon Drop Shot':[7,7,6,0],'Green Tea Shot':[7,5,5,2],'Kamikaze':[4,8,6,0],'Virgin Mojito':[6,7,0,8],'Shirley Temple':[9,1,0,8],'Arnold Palmer':[6,5,0,0],'Cranberry Spritz':[4,6,0,8],'Irish Coffee':[5,0,5,0],'Hot Toddy':[6,5,5,0],'Iced Latte':[4,0,0,0],'Hot Chocolate':[9,0,0,0],'Strawberry Banana Smoothie':[8,2,0,0],'Chocolate PB Shake':[10,0,0,0],'Tropical Green Smoothie':[6,3,0,0]};
+const MOODS={Refreshing:[[4,6,3,8],d=>FIZ.has(d.n)||d.c===4],Cozy:[[6,2,3,0],d=>d.c===3&&d.g==='mug'],Fancy:[[3,4,7,0],d=>['martini','coupe','wine'].includes(d.g)],Party:[[6,5,6,6],d=>d.c===1||FIZ.has(d.n)]};
+let fv=[5,5,4,5],fm=null;
+const LV=['none','a little','medium','a lot','max'],FN=['Sweet','Sour','Strong','Fizzy'];
+function openFF(){mode='ff';renderFF();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0}
+function renderFF(){const kid=age==='no';
+ $('pan').innerHTML=`<div class="ph" style="display:block;padding:24px 20px 22px;background:#4a0a1d"><button class="x" id="xx" aria-label="Close">✕</button><h2 style="margin-bottom:14px;padding-right:50px">What are you in the mood for?</h2><div class="moods">${Object.keys(MOODS).map(m=>`<button data-m="${m}" aria-pressed="${fm===m}">${m}</button>`).join('')}</div></div>
+ <div class="bd"><div class="fq">${FN.map((n,i)=>kid&&i===2?'':`<label>${n}<input type="range" min="0" max="10" value="${fv[i]}" data-f="${i}" aria-label="${n}"><span id="fl${i}">${LV[Math.min(4,Math.round(fv[i]/2.5))]}</span></label>`).join('')}</div>
+ <h3>Your best matches</h3><div class="fr" id="frs"></div></div>`;
+ $('xx').onclick=close;
+ $('pan').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{fm=fm===b.dataset.m?null:b.dataset.m;if(fm)fv=MOODS[fm][0].slice();renderFF()});
+ $('pan').querySelectorAll('[data-f]').forEach(r=>r.oninput=()=>{fv[+r.dataset.f]=+r.value;$('fl'+r.dataset.f).textContent=LV[Math.min(4,Math.round(r.value/2.5))];drawFR()});
+ drawFR()}
+function drawFR(){const kid=age==='no',bon=fm?MOODS[fm][1]:()=>false;
+ const R=D.map(d=>{const p=FL[d.n]||[5,5,5,0];let s=0,n=0;p.forEach((v,i)=>{if(kid&&i===2)return;s+=Math.abs(v-fv[i]);n++});return{d,m:Math.min(99,Math.round(100-s/n*10+(bon(d)?12:0)))}}).sort((a,b)=>b.m-a.m).slice(0,6);
+ $('frs').innerHTML=R.map(({d,m})=>`<button data-n="${D.indexOf(d)}"><span class="ic" style="background:color-mix(in srgb,${d.k} 30%,var(--card))">${svg(d)}</span><span><b>${d.n}</b><small>${C[d.c]} · ${d.t} min</small></span><em>${m}%</em></button>`).join('');
+ $('frs').querySelectorAll('button').forEach(b=>b.onclick=()=>open(+b.dataset.n))}
+$('ffb').onclick=openFF;
+
+// ---------- share card ----------
+const shade=(h,f=.6)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+async function shareCard(d){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ try{await Promise.all([document.fonts.load('96px Shrikhand'),document.fonts.load('700 40px "DM Sans"')])}catch(e){}
+ const g=x.createRadialGradient(W/2,H*.5,40,W/2,H*.5,H*.75);g.addColorStop(0,d.k);g.addColorStop(.35,shade(d.k,.75));g.addColorStop(.65,'#6b0f2a');g.addColorStop(1,'#2a0510');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign='center';x.fillStyle='#ffc93c';x.font='700 44px "DM Sans",sans-serif';x.fillText('I made a',W/2,150);
+ x.fillStyle='#fff';let fs=110;x.font=`${fs}px Shrikhand,Georgia,serif`;while(x.measureText(d.n).width>W-120&&fs>50){fs-=6;x.font=`${fs}px Shrikhand,Georgia,serif`}
+ x.shadowColor='#0006';x.shadowOffsetY=6;x.fillText(d.n,W/2,280);x.shadowColor='transparent';
+ const sv2=svg(d).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="520" height="650" color="#ffe9e2" ').replace(/style="stop-color:[^"]*"/g,`stop-color="${shade(d.k)}"`);
+ await new Promise(r=>{const im=new Image();im.onload=()=>{x.drawImage(im,(W-520)/2,360);r()};im.onerror=r;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv2)});
+ x.fillStyle='#0005';x.fillRect(0,H-190,W,190);x.textAlign='center';x.fillStyle='#fff';x.font='58px Shrikhand,Georgia,serif';x.fillText('Easy Drinks',W/2,H-104);
+ x.fillStyle='#f8cdd6';x.font='500 30px "DM Sans",sans-serif';x.fillText('jasonchaplinski-commits.github.io/easy-drinks',W/2,H-50);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ try{const file=new File([blob],d.n.replace(/[^\w]+/g,'-')+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'I made a '+d.n,text:'I made a '+d.n+' with Easy Drinks'});return}}catch(e){if(e.name==='AbortError')return}
+ const u=URL.createObjectURL(blob);$('shi').src=u;$('shd').href=u;$('shd').download=d.n.replace(/[^\w]+/g,'-')+'.png';$('shv').classList.add('on')}
+$('shx').onclick=()=>$('shv').classList.remove('on');
 
 // age gate, drink of the day, shelf
 const ALL=D.slice();
@@ -360,7 +615,7 @@ function boot(){
  const SH=kid?[['Cranberry Spritz','82%'],['Shirley Temple','96%'],['Hot Chocolate','74%'],['Strawberry Banana Smoothie','96%']]:[['Aperol Spritz','82%'],['Margarita','66%'],['Cosmopolitan','84%'],['Mojito','96%'],['Lemon Drop Shot','46%'],['Irish Coffee','74%']];
  $('shelf').innerHTML=SH.map(([n,h])=>{const i=D.findIndex(d=>d.n===n);return `<button data-n="${i}" style="--h:${h}" aria-label="${n}">${svg(D[i])}</button>`}).join('');
  $('agl').textContent=kid?'Showing alcohol-free drinks.':age==='21'?'Showing all drinks (21+).':'';
- drawCats();drawHave();draw();
+ drawSeas();drawCats();drawHave();draw();
 }
 $('dotd').addEventListener('click',()=>open(dd));
 $('shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.n)});
@@ -368,6 +623,19 @@ function gate(){$('gimg').innerHTML=svg(ALL.find(d=>d.n==='Aperol Spritz'));$('g
 function setAge(v){age=v;try{localStorage.setItem('easydrinks-age',v)}catch(e){}$('gate').classList.remove('on');save();boot()}
 $('g21').onclick=()=>setAge('21');$('gno').onclick=()=>setAge('no');$('agc').onclick=gate;
 boot();if(!age)gate();
+
+// splash + iPhone install
+{let shown=false;try{shown=sessionStorage.getItem('ed-splash')}catch(e){}
+ const sp=$('splash'),hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)};
+ if(shown)sp.remove();else{try{sessionStorage.setItem('ed-splash','1')}catch(e){}sp.onclick=hide;setTimeout(hide,1600)}}
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+function showIOS(){$('ios').classList.add('on');$('iosok').focus()}
+$('iosok').onclick=()=>{$('ios').classList.remove('on');try{localStorage.setItem('ed-ios','1')}catch(e){}};
+$('ios').onclick=e=>{if(e.target===$('ios'))$('iosok').click()};
+$('howi').onclick=showIOS;
+{let seen=null;try{seen=localStorage.getItem('ed-ios')}catch(e){}
+ if(isIOS&&!isApp&&!seen){const t=setInterval(()=>{if(age&&!$('gate').classList.contains('on')){clearInterval(t);setTimeout(showIOS,2500)}},500)}}
 
 // install + offline
 let dp=null;
