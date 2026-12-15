@@ -1,0 +1,22 @@
+{
+  "slug": "rusty-lantern",
+  "name": "Rusty Lantern Taproom",
+  "short": "Rusty Lantern",
+  "sub": "House drinks",
+  "sample": true,
+  "logo": "bars/rusty-lantern/icon-512.png",
+  "colors": { "bg": "#1f3b34", "acc": "#d98b4a", "cream": "#f6ecd9" },
+  "special": { "name": "Prickly Pear Margarita", "note": "$7 until 8 pm · Happy hour" },
+  "menu": [
+    { "n": "Lantern Old Fashioned", "p": "$11" },
+    { "n": "Copper Mule", "p": "$9" },
+    { "n": "Ranch Water", "p": "$8" },
+    { "n": "Prickly Pear Margarita", "p": "$9" },
+    { "n": "Espresso Martini", "p": "$12" },
+    { "n": "Virgin Mojito", "p": "$5" }
+  ],
+  "drinks": [
+    { "n": "Lantern Old Fashioned", "c": 0, "g": "rocks", "k": "#d9893a", "t": 4, "ing": [[2, "oz", "Bourbon"], [0.25, "oz", "Maple syrup"], [2, "dash", "Angostura bitters"], [1, "dash", "Orange bitters"], [1, "", "Orange peel", 1]], "st": ["Stir bourbon, maple syrup and both bitters with ice for 20 seconds.", "Strain over one big ice cube.", "Twist the orange peel over the top and drop it in."], "tip": "Our house twist: maple instead of sugar." },
+    { "n": "Copper Mule", "c": 0, "g": "mug", "k": "#d98b4a", "t": 3, "ing": [[2, "oz", "Vodka"], [0.5, "oz", "Lime juice"], [0.25, "oz", "Honey syrup"], [4, "oz", "Ginger beer"]], "st": ["Fill a copper mug with ice.", "Add vodka, lime and honey syrup.", "Top with ginger beer and stir once.", "Garnish with a lime wheel and mint."], "tip": "A touch of honey rounds out the ginger." }
+  ]
+}

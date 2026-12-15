@@ -11,6 +11,9 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - **Drinks with dinner:** pick a meal (or ask the bartender "what goes with salmon?") for wine, cocktail, beer and no-alcohol picks.
 - **Spirits 101:** vodka, gin, rum, tequila, whiskey, brandy, liqueurs, wine — styles and how to drink them.
 
+- **Popular drinks:** Top 10 (live from TheCocktailDB) and local favorites by state + world; pick your state on the age screen or in the footer.
+- **Bar apps:** ?bar=slug loads a bar's branded menu, splash, icon and manifest from bars/. Sample: ?bar=rusty-lantern. Bars build theirs from "Build your bar's app" in the footer and send the bar file to publish.
+
 ## What's in this folder
 
 | File | What it does |

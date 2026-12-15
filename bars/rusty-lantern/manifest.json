@@ -1,0 +1,17 @@
+{
+  "name": "Rusty Lantern Taproom",
+  "short_name": "Rusty Lantern",
+  "description": "House drinks and recipes — powered by Easy Drinks.",
+  "start_url": "../../?bar=rusty-lantern",
+  "scope": "../../",
+  "id": "../../?bar=rusty-lantern",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f3b34",
+  "theme_color": "#1f3b34",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
