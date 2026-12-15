@@ -206,8 +206,8 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 .ph>div{position:relative}
 .ph h2{font-size:clamp(32px,6vw,46px);color:#fff;text-shadow:0 2px 0 #0005}
 .ph p{margin:6px 0 0;color:#ffe9e2dd}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0004;color:#fff;font-size:22px}
-.fav{position:absolute;top:12px;right:64px;height:44px;border-radius:999px;border:0;background:#0004;color:#fff;padding:0 14px;font-weight:700}
+.x{z-index:3;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0004;color:#fff;font-size:22px}
+.fav{z-index:3;position:absolute;top:12px;right:64px;height:44px;border-radius:999px;border:0;background:#0004;color:#fff;padding:0 14px;font-weight:700}
 .fav[aria-pressed=true]{background:var(--acc);color:#2a0710}
 .bd{padding:0 18px}
 .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
@@ -560,12 +560,12 @@ $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 let cur=0,sv=1,P=false,pg=8,pe=1,mode='r',PN=0;
 // back button: each open screen adds a history step; Back closes the top one
 const stk=[];
-function pushO(fn){try{history.pushState({ed:stk.length+1},'')}catch(e){}stk.push(fn)}
-function back(){if(stk.length)history.back()}
+function pushO(fn){let h=false;try{history.pushState({ed:stk.length+1},'');h=true}catch(e){}stk.push({fn,h})}
+function back(){const e=stk.pop();if(!e)return;try{e.fn()}catch(x){}if(e.h){skipPop++;try{history.back()}catch(x){skipPop--}}}
 let skipPop=0;
-addEventListener('popstate',()=>{if(skipPop){skipPop--;return}const f=stk.pop();if(f)f()});
-function goHome(){const n=stk.length;while(stk.length){try{stk.pop()()}catch(e){}}
- if(n){skipPop=1;history.go(-n)}
+addEventListener('popstate',()=>{if(skipPop){skipPop--;return}const e=stk.pop();if(e)try{e.fn()}catch(x){}});
+function goHome(){let n=0;while(stk.length){const e=stk.pop();try{e.fn()}catch(x){}if(e.h)n++}
+ if(n){skipPop++;try{history.go(-n)}catch(x){skipPop--}}
  ['sh','bm','shv','ios'].forEach(id=>$(id).classList.remove('on'));document.body.style.overflow='';
  st.q='';$('q').value='';st.cat=-1;st.fx.clear();PN=0;
  drawFX();drawCats();draw();window.scrollTo({top:0,behavior:'smooth'})}
