@@ -454,7 +454,13 @@ $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 
 // detail sheet
 let cur=0,sv=1,P=false,pg=8,pe=1,mode='r';
-function open(i){mode='r';cur=i;sv=1;P=false;render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
+// back button: each open screen adds a history step; Back closes the top one
+const stk=[];
+function pushO(fn){try{history.pushState({ed:stk.length+1},'')}catch(e){}stk.push(fn)}
+function back(){if(stk.length)history.back()}
+addEventListener('popstate',()=>{const f=stk.pop();if(f)f()});
+function sheetStep(){if($('sh').classList.contains('on')){if(mode==='ff')pushO(()=>{mode='ff';renderFF();$('pan').scrollTop=0});else{const c=cur,s2=sv,p2=P;pushO(()=>{mode='r';cur=c;sv=s2;P=p2;render();$('pan').scrollTop=0})}}else pushO(close)}
+function open(i){sheetStep();mode='r';cur=i;sv=1;P=false;render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
 function close(){mode='r';$('sh').classList.remove('on');document.body.style.overflow='';draw()}
 function render(){if(mode==='ff')return renderFF();const d=D[cur],f=st.favs.has(d.n),a=alc(d);
  const N=P?(d.y?Math.ceil(pg*pe/d.y):pg*pe):sv,q=encodeURIComponent,U=d.y?'batch':'serving';
@@ -479,7 +485,7 @@ function render(){if(mode==='ff')return renderFF();const d=D[cur],f=st.favs.has(
  <h3>Steps</h3><ol class="sl">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol>
  ${d.tip?`<div class="tip"><b>Tip:</b> ${d.tip}</div>`:''}
  <button class="cp" id="cp">${P?'Send shopping list':'Copy ingredient list'}</button></div>`;
- $('xx').onclick=close;
+ $('xx').onclick=back;
  $('fv').onclick=()=>{f?st.favs.delete(d.n):st.favs.add(d.n);save();render()};
  if(!P){$('mn').onclick=()=>{if(sv>1){sv--;render()}};$('pl').onclick=()=>{if(sv<12){sv++;render()}}}
  else{$('gm').onclick=()=>{if(pg>2){pg-=pg>20?5:1;render()}};$('gp').onclick=()=>{if(pg<100){pg+=pg>=20?5:1;render()}};
@@ -496,8 +502,8 @@ function render(){if(mode==='ff')return renderFF();const d=D[cur],f=st.favs.has(
   try{if(P&&navigator.share){await navigator.share({title:d.n+' shopping list',text:txt});return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copied ✓'}catch(e){$('cp').textContent='Copy not allowed here'}};
 }
-$('sh').addEventListener('click',e=>{if(e.target===$('sh'))close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('on'))close()});
+$('sh').addEventListener('click',e=>{if(e.target===$('sh'))back()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('on')&&!$('bm').classList.contains('on')&&!$('shv').classList.contains('on'))back()});
 $('rand').addEventListener('click',()=>open(Math.floor(Math.random()*D.length)));
 
 // ---------- pour meter ----------
@@ -536,7 +542,7 @@ function shopping(d,N){const L=[];for(const i of d.ing){if(i[3])continue;const[a
 // ---------- bartender mode ----------
 let bi=0,bd=null,tmr=null,tleft=0,tlen=0,wl=null;
 function secs(t){const m=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*seconds/i);if(m)return +m[1];if(/shake/i.test(t))return 15;return 0}
-async function openBM(d){bd=d;bi=0;$('bm').classList.add('on');drawBM();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+async function openBM(d){pushO(closeBM);bd=d;bi=0;$('bm').classList.add('on');drawBM();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
 function closeBM(){stopT();$('bm').classList.remove('on');try{wl&&wl.release()}catch(e){}wl=null}
 function stopT(){clearInterval(tmr);tmr=null}
 function drawBM(){const d=bd,n=d.st.length,t=d.st[bi],s=secs(t);stopT();tlen=s;tleft=s;
@@ -546,14 +552,14 @@ function drawBM(){const d=bd,n=d.st.length,t=d.st[bi],s=secs(t);stopT();tlen=s;t
  ${s?`<button class="ring" id="rg" aria-label="Start ${s} second timer">${ring(1)}<b id="rt">0:${String(s).padStart(2,'0')}</b><small id="rs">Tap to start timer</small></button>`:''}
  ${bi===n-1&&d.tip?`<p><b>Tip:</b> ${d.tip}</p>`:''}
  <div class="bmb"><button class="bk" id="bmp" ${bi?'':'disabled style="opacity:.4"'}>Back</button><button class="nx" id="bmn">${bi===n-1?'Done — cheers!':'Next step'}</button></div>`;
- $('bmx').onclick=closeBM;$('bmp').onclick=()=>{if(bi){bi--;drawBM()}};$('bmn').onclick=()=>{if(bi<n-1){bi++;drawBM()}else closeBM()};
+ $('bmx').onclick=back;$('bmp').onclick=()=>{if(bi){bi--;drawBM()}};$('bmn').onclick=()=>{if(bi<n-1){bi++;drawBM()}else back()};
  if(s)$('rg').onclick=()=>{if(tmr){stopT();$('rs').textContent='Paused · tap to go on';return}$('rs').textContent='Tap to pause';
   tmr=setInterval(()=>{tleft--;$('rt').textContent='0:'+String(Math.max(0,tleft)).padStart(2,'0');$('rg').firstElementChild.outerHTML=ring(tleft/tlen);
    if(tleft<=0){stopT();$('rs').textContent='Done!';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}beep()}},1000)};
 }
 function ring(f){const c=2*Math.PI*96;return `<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="none" stroke="#ffffff1c" stroke-width="16"/><circle cx="110" cy="110" r="96" fill="none" stroke="#ffc93c" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 110 110)"/></svg>`}
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6)}catch(e){}}
-document.addEventListener('keydown',e=>{if($('bm').classList.contains('on')){if(e.key==='Escape')closeBM();if(e.key==='ArrowRight')$('bmn')?.click();if(e.key==='ArrowLeft')$('bmp')?.click()}});
+document.addEventListener('keydown',e=>{if($('bm').classList.contains('on')){if(e.key==='Escape')back();if(e.key==='ArrowRight')$('bmn')?.click();if(e.key==='ArrowLeft')$('bmp')?.click()}});
 
 // ---------- seasons ----------
 function SEAS(){const m=new Date().getMonth();
@@ -583,12 +589,12 @@ const FL={'Margarita':[4,8,7,0],'Old Fashioned':[4,0,9,0],'Mojito':[6,7,5,7],'Mo
 const MOODS={Refreshing:[[4,6,3,8],d=>FIZ.has(d.n)||d.c===4],Cozy:[[6,2,3,0],d=>d.c===3&&d.g==='mug'],Fancy:[[3,4,7,0],d=>['martini','coupe','wine'].includes(d.g)],Party:[[6,5,6,6],d=>d.c===1||d.c===5||FIZ.has(d.n)]};
 let fv=[5,5,4,5],fm=null;
 const LV=['none','a little','medium','a lot','max'],FN=['Sweet','Sour','Strong','Fizzy'];
-function openFF(){mode='ff';renderFF();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0}
+function openFF(){sheetStep();mode='ff';renderFF();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0}
 function renderFF(){const kid=age==='no';
  $('pan').innerHTML=`<div class="ph" style="display:block;padding:24px 20px 22px;background:#4a0a1d"><button class="x" id="xx" aria-label="Close">✕</button><h2 style="margin-bottom:14px;padding-right:50px">What are you in the mood for?</h2><div class="moods">${Object.keys(MOODS).map(m=>`<button data-m="${m}" aria-pressed="${fm===m}">${m}</button>`).join('')}</div></div>
  <div class="bd"><div class="fq">${FN.map((n,i)=>kid&&i===2?'':`<label>${n}<input type="range" min="0" max="10" value="${fv[i]}" data-f="${i}" aria-label="${n}"><span id="fl${i}">${LV[Math.min(4,Math.round(fv[i]/2.5))]}</span></label>`).join('')}</div>
  <h3>Your best matches</h3><div class="fr" id="frs"></div></div>`;
- $('xx').onclick=close;
+ $('xx').onclick=back;
  $('pan').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{fm=fm===b.dataset.m?null:b.dataset.m;if(fm)fv=MOODS[fm][0].slice();renderFF()});
  $('pan').querySelectorAll('[data-f]').forEach(r=>r.oninput=()=>{fv[+r.dataset.f]=+r.value;$('fl'+r.dataset.f).textContent=LV[Math.min(4,Math.round(r.value/2.5))];drawFR()});
  drawFR()}
@@ -612,8 +618,8 @@ async function shareCard(d){const W=1080,H=1350,cv=document.createElement('canva
  x.fillStyle='#f8cdd6';x.font='500 30px "DM Sans",sans-serif';x.fillText('jasonchaplinski-commits.github.io/easy-drinks',W/2,H-50);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
  try{const file=new File([blob],d.n.replace(/[^\w]+/g,'-')+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'I made a '+d.n,text:'I made a '+d.n+' with Easy Drinks'});return}}catch(e){if(e.name==='AbortError')return}
- const u=URL.createObjectURL(blob);$('shi').src=u;$('shd').href=u;$('shd').download=d.n.replace(/[^\w]+/g,'-')+'.png';$('shv').classList.add('on')}
-$('shx').onclick=()=>$('shv').classList.remove('on');
+ const u=URL.createObjectURL(blob);$('shi').src=u;$('shd').href=u;$('shd').download=d.n.replace(/[^\w]+/g,'-')+'.png';pushO(()=>$('shv').classList.remove('on'));$('shv').classList.add('on')}
+$('shx').onclick=back;
 
 // age gate, drink of the day, shelf
 const ALL=D.slice();
@@ -648,8 +654,8 @@ boot();if(!age)gate();
  if(shown)sp.remove();else{try{sessionStorage.setItem('ed-splash','1')}catch(e){}sp.onclick=hide;setTimeout(hide,1600)}}
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-function showIOS(){$('ios').classList.add('on');$('iosok').focus()}
-$('iosok').onclick=()=>{$('ios').classList.remove('on');try{localStorage.setItem('ed-ios','1')}catch(e){}};
+function showIOS(){pushO(()=>$('ios').classList.remove('on'));$('ios').classList.add('on');$('iosok').focus()}
+$('iosok').onclick=()=>{try{localStorage.setItem('ed-ios','1')}catch(e){}back()};
 $('ios').onclick=e=>{if(e.target===$('ios'))$('iosok').click()};
 $('howi').onclick=showIOS;
 {let seen=null;try{seen=localStorage.getItem('ed-ios')}catch(e){}
