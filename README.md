@@ -2,6 +2,8 @@
 
 Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works in any phone browser, installs to the home screen like a real app, and keeps working with no signal.
 
+- **Nicknames:** every drink has an "Also called" line; search forgives typos, learns names you teach it, and links online lookups to drinks it already has.
+
 ## What's in this folder
 
 | File | What it does |
