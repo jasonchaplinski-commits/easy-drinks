@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Easy Drinks</title>
-<meta name="claude:search" content="A simple installable drink recipe app with video how-tos, a bartender step mode with shake timer, party pitcher batching, a flavor finder, a saved home bar, and cocktails, shots, mocktails, coffee drinks and smoothies. Search or browse by category, pick what you have on hand to see what you can make, then open a recipe to scale servings, switch oz and ml, and tick off ingredients and steps. Each drink shows a drawn glass in its color on a deep cherry and blush bar-style design. Like a bartender's recipe book or cocktail guide.">
+<meta name="claude:search" content="A simple installable drink recipe app with video how-tos, a bartender step mode with shake timer, a chat with Khayliegh the bartender who suggests drinks, party pitcher batching, a flavor finder, a saved home bar, and cocktails, shots, mocktails, coffee drinks and smoothies. Search or browse by category, pick what you have on hand to see what you can make, then open a recipe to scale servings, switch oz and ml, and tick off ingredients and steps. Each drink shows a drawn glass in its color on a deep cherry and blush bar-style design. Like a bartender's recipe book or cocktail guide.">
 <meta name="description" content="Easy drink recipes — cocktails, shots, mocktails, coffee and smoothies. Scale servings, switch oz/ml, and see what you can make with what you have.">
 <meta name="theme-color" content="#4a0a1d">
 <meta property="og:title" content="Easy Drinks">
@@ -135,7 +135,7 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .addb{min-height:44px;border-radius:999px;border:0;background:#4a0a1d;color:#ffe9e2;font-weight:700;padding:0 16px;font-size:15px;flex:none}.ffl small{color:#6b4a00}
 </style>
 <section class="wrap tiles">
- <button class="tile ask" id="askb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffe9e2"/><circle cx="16" cy="22" r="2.6" fill="#6b0f2a"/><circle cx="24" cy="22" r="2.6" fill="#6b0f2a"/><circle cx="32" cy="22" r="2.6" fill="#6b0f2a"/></svg><span><small>Say it your way</small><b>Ask the bartender</b><span>"I've got vodka and limes, 10 people tonight"</span></span></button>
+ <button class="tile ask" id="askb"><svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="32" fill="#ffc93c"/><path d="M12 64c0-14 9-22 20-22s20 8 20 22z" fill="#2a0710"/><path d="M26 44l6 7 6-7z" fill="#fff"/><path d="M29 50l3 3 3-3-3-2z" fill="#c8233f"/><rect x="28" y="36" width="8" height="8" rx="3" fill="#e9b48f"/><path d="M14 40c-3-14 0-30 18-30s21 16 18 30c-2 4-6 6-6 6l-2-16H22l-2 16s-4-2-6-6z" fill="#3b2418"/><ellipse cx="32" cy="28" rx="11" ry="12.5" fill="#f1c7a5"/><path d="M20 26c2-9 8-12 13-12 7 0 11 5 12 11-6-1-11-4-14-8-2 4-6 7-11 9z" fill="#3b2418"/><circle cx="27.5" cy="29" r="1.6" fill="#2a0710"/><circle cx="36.5" cy="29" r="1.6" fill="#2a0710"/><path d="M28 34q4 3.5 8 0" stroke="#a8323f" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="33" r="2" fill="#f2a3a3" opacity=".6"/><circle cx="39.5" cy="33" r="2" fill="#f2a3a3" opacity=".6"/></svg><span><small>Your bartender</small><b>Ask Khayliegh</b><span>"I've got vodka and limes, 10 people tonight"</span></span></button>
  <button class="tile seas" id="seas"></button>
  <button class="tile ffl" id="ffb"><svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true"><path d="M6 12h36M6 24h36M6 36h36" stroke="#2a0710" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="12" r="5" fill="#6b0f2a"/><circle cx="32" cy="24" r="5" fill="#6b0f2a"/><circle cx="22" cy="36" r="5" fill="#6b0f2a"/></svg><span><small>Not sure what you want?</small><b>Flavor finder</b><span>Sweet, sour, strong or fizzy — pick and match.</span></span></button>
 </section>
@@ -319,6 +319,8 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 <style>
 .chat{display:flex;flex-direction:column;gap:12px;padding:16px 16px 8px;min-height:50vh}
 .me{align-self:flex-end;max-width:85%;background:#4a0a1d;color:#ffe9e2;border-radius:18px 18px 4px 18px;padding:10px 14px}
+.ph svg.av{width:60px;height:60px;filter:none}
+.botw{display:flex;gap:8px;align-items:flex-start;align-self:flex-start;width:100%}
 .bot{align-self:flex-start;max-width:94%;display:flex;flex-direction:column;gap:8px;width:100%}
 .bot p{margin:0;background:var(--card);border-radius:18px 18px 18px 4px;padding:10px 14px;border:1.5px solid var(--line)}
 .pick{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:6px 10px 6px 6px;text-align:left}
@@ -545,7 +547,7 @@ function draw(){
  $('grid').innerHTML=L.length?L.map(d=>{const m=missing(d);
   const tag=using?(m.length?`<span class="miss">Need ${m.length}: ${m.slice(0,2).join(', ')}${m.length>2?'…':''}</span>`:'<span class="ok">You can make this</span>'):'';
   return `<button class="card" data-n="${D.indexOf(d)}">${st.favs.has(d.n)?'<span class="star">★</span>':''}<div class="pic" style="--k:${d.k}">${svg(d)}</div><div class="t"><span class="pill">${d.mine?'My recipe':C[d.c]}</span><h3>${d.n}</h3><small>${d.t} min · ${d.ing.filter(i=>!i[3]).length} ingredients</small>${tag}</div></button>`}).join('')
-  :`<p class="empty">${st.cat===-2?'No favorites yet — tap ☆ Save on any recipe.':st.cat===-4?'No recipes yet — tap + Add your own drink.':'No drinks match that. Try other words, or ask the bartender.'}</p>`;
+  :`<p class="empty">${st.cat===-2?'No favorites yet — tap ☆ Save on any recipe.':st.cat===-4?'No recipes yet — tap + Add your own drink.':'No drinks match that. Try other words, or ask Khayliegh.'}</p>`;
 }
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.n)});
 $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
@@ -774,15 +776,16 @@ function drawFX(){$('fx').innerHTML=Object.entries(FX).filter(([k])=>!(k==='na'&
 $('fx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.x;st.fx.has(k)?st.fx.delete(k):st.fx.add(k);if(k==='bar'&&st.fx.has(k)&&!st.have.size){$('hv').open=true;$('hv').scrollIntoView({behavior:'smooth'})}drawFX();draw()});
 $('q').addEventListener('input',()=>{PN=st.q.trim()?parseQ(st.q).n:0});
 
-// ---------- ask the bartender ----------
+// ---------- ask Khayliegh (bartender) ----------
+const AV=sz=>`<svg class="av" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="32" fill="#ffc93c"/><path d="M12 64c0-14 9-22 20-22s20 8 20 22z" fill="#2a0710"/><path d="M26 44l6 7 6-7z" fill="#fff"/><path d="M29 50l3 3 3-3-3-2z" fill="#c8233f"/><rect x="28" y="36" width="8" height="8" rx="3" fill="#e9b48f"/><path d="M14 40c-3-14 0-30 18-30s21 16 18 30c-2 4-6 6-6 6l-2-16H22l-2 16s-4-2-6-6z" fill="#3b2418"/><ellipse cx="32" cy="28" rx="11" ry="12.5" fill="#f1c7a5"/><path d="M20 26c2-9 8-12 13-12 7 0 11 5 12 11-6-1-11-4-14-8-2 4-6 7-11 9z" fill="#3b2418"/><circle cx="27.5" cy="29" r="1.6" fill="#2a0710"/><circle cx="36.5" cy="29" r="1.6" fill="#2a0710"/><path d="M28 34q4 3.5 8 0" stroke="#a8323f" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="33" r="2" fill="#f2a3a3" opacity=".6"/><circle cx="39.5" cy="33" r="2" fill="#f2a3a3" opacity=".6"/></svg>`;
 const BASIC=/simple syrup|^sugar$|^ice$|water$|^salt$/i;
 let chat=[],lastQ='';
 function openAI(){sheetStep();mode='ai';render();$('sh').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('aiq')?.focus(),50)}
 function renderAI(){
- if(!chat.length)chat.push({b:true,h:`<p>Hi! Tell me what you have, how many people, and what you're in the mood for. I'll pick from ${D.length} Easy Drinks recipes.</p><div class="qr">${['Something fruity with tequila','Hot drink for a cold night','Party for 20, easy','No alcohol, fizzy'].map(x=>`<button data-q="${x}">${x}</button>`).join('')}</div>`});
- $('pan').innerHTML=`<div class="ph" style="display:block;padding:20px 20px 18px;background:#4a0a1d"><button class="x" id="xx" aria-label="Close">✕</button><h2 style="padding-right:50px">Ask the bartender</h2><p>Picks come from Easy Drinks recipes.</p></div>
- <div class="chat" id="chat">${chat.map(m=>m.b?`<div class="bot">${m.h}</div>`:`<div class="me">${m.h}</div>`).join('')}</div>
- <form class="askf" id="askf"><input id="aiq" autocomplete="off" placeholder="Ask anything about drinks…" aria-label="Ask the bartender"><button aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z" fill="#2a0710"/></svg></button></form>`;
+ if(!chat.length)chat.push({b:true,h:`<p>Hi, I'm Khayliegh! Tell me what you have, how many people, and what you're in the mood for. I'll pick from our ${D.length} recipes.</p><div class="qr">${['Something fruity with tequila','Hot drink for a cold night','Party for 20, easy','No alcohol, fizzy'].map(x=>`<button data-q="${x}">${x}</button>`).join('')}</div>`});
+ $('pan').innerHTML=`<div class="ph" style="display:block;padding:20px 20px 18px;background:#4a0a1d"><button class="x" id="xx" aria-label="Close">✕</button><div style="display:flex;gap:12px;align-items:center;padding-right:50px">${AV(56)}<div><h2>Khayliegh</h2><p>Your Easy Drinks bartender</p></div></div></div>
+ <div class="chat" id="chat">${chat.map(m=>m.b?`<div class="botw">${AV(34)}<div class="bot">${m.h}</div></div>`:`<div class="me">${m.h}</div>`).join('')}</div>
+ <form class="askf" id="askf"><input id="aiq" autocomplete="off" placeholder="Ask Khayliegh…" aria-label="Ask Khayliegh"><button aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z" fill="#2a0710"/></svg></button></form>`;
  $('xx').onclick=back;
  $('askf').onsubmit=e=>{e.preventDefault();const v=$('aiq').value.trim();if(v)ask(v)};
  $('chat').onclick=e=>{const p=e.target.closest('[data-pick]'),q=e.target.closest('[data-q]');if(p){PN=+p.dataset.pn||0;open(+p.dataset.pick);PN=0}else if(q)ask(q.dataset.q)};
@@ -800,9 +803,9 @@ function answer(t){const Q=parseQ(t),lw=t.toLowerCase();
   return{d,s,miss,used:used.length}}).filter(x=>!Q.ing.length&&!Q.found.length||x.used>0||Q.ing.some(f=>f(x.d)));
  scored.sort((a,b)=>b.s-a.s);
  const top=scored.slice(0,3);const N=Q.n;
- if(!top.length)return `<p>I couldn't find a match for that. Try naming a liquor, a flavor (sweet, sour, fizzy), or "no alcohol".</p><div class="qr">${['Surprise me','Something fruity','Hot drink'].map(x=>`<button data-q="${x}">${x}</button>`).join('')}</div>`;
+ if(!top.length)return `<p>Hmm, I couldn't find a match for that. Try naming a liquor, a flavor (sweet, sour, fizzy), or "no alcohol".</p><div class="qr">${['Surprise me','Something fruity','Hot drink'].map(x=>`<button data-q="${x}">${x}</button>`).join('')}</div>`;
  let intro=N?`For ${N} people, here's what I'd make`:Q.chips.length?`Here's what fits ${Q.chips.slice(0,3).map(c=>'“'+c+'”').join(', ')}`:`Here are a few good picks`;
- if(/surprise/.test(lw)){const r=[...D].sort(()=>Math.random()-.5).slice(0,3);return `<p>Feeling lucky? Try one of these:</p>`+r.map(d=>card(d,[],0)).join('')+qr()}
+ if(/surprise/.test(lw)){const r=[...D].sort(()=>Math.random()-.5).slice(0,3);return `<p>Feeling lucky? Here's what I'd pour:</p>`+r.map(d=>card(d,[],0)).join('')+qr()}
  return `<p>${intro}:</p>`+top.map(x=>card(x.d,hasList?x.miss:[],N)).join('')+(N?`<p>Tap a drink and Party mode is already set for ${N} people, with a shopping list.</p>`:'')+qr()}
 function card(d,miss,N){return `<button class="pick" data-pick="${D.indexOf(d)}" data-pn="${N||''}"><span class="ic" style="background:color-mix(in srgb,${d.k} 30%,var(--card))">${svg(d)}</span><span><b>${d.n}</b><small>${miss.length?'Needs '+miss.slice(0,2).join(', ').toLowerCase():N?`Batch for ${N}`:C[d.c]+' · '+d.t+' min'}</small></span><span class="go">Open ›</span></button>`}
 function qr(){const o=age==='no'?['Something sweeter','Hot drink','Surprise me']:['Something stronger','No-alcohol option','Surprise me'];return `<div class="qr">${o.map(x=>`<button data-q="${x==='Surprise me'?x:lastQ+' '+x.replace('Something ','').replace(' option','')}">${x}</button>`).join('')}</div>`}
