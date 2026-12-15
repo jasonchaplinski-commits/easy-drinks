@@ -37,6 +37,7 @@ header{position:relative;overflow:hidden;color:#ffe9e2;padding:24px 0 0;backgrou
 header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 46px);pointer-events:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
 header h1{font-size:clamp(40px,8vw,64px);color:#fff;text-shadow:0 3px 0 #2a0510,0 0 30px #ff6f9155}
+header h1 a{color:inherit;text-decoration:none}header h1 a:hover{opacity:.92}
 header h1 em{font-style:normal;color:var(--acc)}
 header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .surp{background:var(--acc);color:#2a0710;border:0;border-radius:999px;padding:0 20px;min-height:46px;font-weight:700;flex:none;box-shadow:0 4px 0 #b88710;transition:transform .1s}
@@ -69,7 +70,7 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 </style>
 <header>
  <div class="wrap">
-  <div class="top"><h1>Easy <em>Drinks</em></h1><span class="tb"><button class="inst" id="inst" hidden>Install app</button><button class="surp" id="rand">Surprise me</button></span></div>
+  <div class="top"><h1><a href="./" id="home" aria-label="Easy Drinks home">Easy <em>Drinks</em></a></h1><span class="tb"><button class="inst" id="inst" hidden>Install app</button><button class="surp" id="rand">Surprise me</button></span></div>
   <div class="hero">
    <div class="lft">
     <p>Pick a drink, follow the steps. Scale it for a crowd, or tell it what's in the fridge.</p>
@@ -561,7 +562,14 @@ let cur=0,sv=1,P=false,pg=8,pe=1,mode='r',PN=0;
 const stk=[];
 function pushO(fn){try{history.pushState({ed:stk.length+1},'')}catch(e){}stk.push(fn)}
 function back(){if(stk.length)history.back()}
-addEventListener('popstate',()=>{const f=stk.pop();if(f)f()});
+let skipPop=0;
+addEventListener('popstate',()=>{if(skipPop){skipPop--;return}const f=stk.pop();if(f)f()});
+function goHome(){const n=stk.length;while(stk.length){try{stk.pop()()}catch(e){}}
+ if(n){skipPop=1;history.go(-n)}
+ ['sh','bm','shv','ios'].forEach(id=>$(id).classList.remove('on'));document.body.style.overflow='';
+ st.q='';$('q').value='';st.cat=-1;st.fx.clear();PN=0;
+ drawFX();drawCats();draw();window.scrollTo({top:0,behavior:'smooth'})}
+$('home').addEventListener('click',e=>{e.preventDefault();goHome()});
 function sheetStep(){if($('sh').classList.contains('on')){if(mode!=='r'){const m=mode;pushO(()=>{mode=m;render();$('pan').scrollTop=0})}else{const c=cur,s2=sv,p2=P;pushO(()=>{mode='r';cur=c;sv=s2;P=p2;render();$('pan').scrollTop=0})}}else pushO(close)}
 function open(i){sheetStep();mode='r';cur=i;sv=1;P=false;if(PN){P=true;pg=PN}render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
 function close(){mode='r';$('sh').classList.remove('on');document.body.style.overflow='';draw()}
