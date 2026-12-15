@@ -50,7 +50,7 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 ## Built in
 
 - Smart search: type in plain words ("fruity tequila", "hot drinks", "for 20 people") plus quick filters
-- Ask Khayliegh (the bartender): describe what you have and the mood, get picks from the app (works offline, no AI service)
+- Ask the bartender: describe what you have and the mood, get picks from the app (works offline, no AI service)
 - Add your own drink: save, edit and delete your own recipes (saved on each phone)
 - Splash screen with "Created by Jason Chaplinski"
 - Watch-how video links (YouTube) and a pour meter on every recipe
