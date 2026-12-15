@@ -37,14 +37,14 @@ header{position:relative;overflow:hidden;color:#ffe9e2;padding:24px 0 0;backgrou
 header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 46px);pointer-events:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
 header h1{font-size:clamp(40px,8vw,64px);color:#fff;text-shadow:0 3px 0 #2a0510,0 0 30px #ff6f9155}
-header h1 a{color:inherit;text-decoration:none}header h1 a:hover{opacity:.92}
+header h1 a{color:inherit;text-decoration:none}header h1{white-space:nowrap}@media(max-width:340px){.surp{font-size:13px;padding:0 10px}header h1{font-size:25px}}@media(max-width:420px){header h1{font-size:clamp(26px,8.4vw,34px)}.surp{padding:0 14px;min-height:42px;font-size:14px}.inst{padding:0 12px;min-height:42px;font-size:14px}}@media(max-width:340px){header h1{font-size:23px}.surp{font-size:13px;padding:0 10px}}header h1 a:hover{opacity:.92}
 header h1 em{font-style:normal;color:var(--acc)}
 header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .surp{background:var(--acc);color:#2a0710;border:0;border-radius:999px;padding:0 20px;min-height:46px;font-weight:700;flex:none;box-shadow:0 4px 0 #b88710;transition:transform .1s}
 .tb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.inst{background:transparent;color:#ffe9e2;border:1.5px solid #ffe9e288;border-radius:999px;padding:0 16px;min-height:46px;font-weight:700}
 .surp:active{transform:translateY(3px);box-shadow:0 1px 0 #b88710}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:end;position:relative}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:8px}.bar{max-width:640px;width:100%;justify-self:center}}
 .lft{padding-bottom:28px}
 .search{display:flex;align-items:center;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0006}
 .search svg{width:22px;height:22px;margin-left:16px;color:#9b5566;flex:none}
@@ -55,6 +55,8 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .chip{flex:none;border:1.5px solid #ffffff30;background:#ffffff10;color:#ffe9e2;border-radius:999px;padding:0 16px;min-height:42px;font-weight:500;backdrop-filter:blur(4px)}
 .und{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#f8cdd6}.und:empty{display:none}.und b{background:var(--acc);color:#2a0710;border-radius:999px;padding:3px 10px;font-size:13px}
 .fx{padding-top:8px}.fx .chip{min-height:36px;font-size:14px;padding:0 13px}
+@media(min-width:600px){.chips{flex-wrap:wrap;overflow:visible}}
+@media(max-width:599px){.chips{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}}
 .chip[aria-pressed=true]{background:var(--acc);color:#2a0710;border-color:var(--acc);font-weight:700}
 .bar{position:relative}
 .shelf{display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:0 4%;height:clamp(170px,26vw,250px)}
@@ -74,7 +76,7 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
   <div class="hero">
    <div class="lft">
     <p>Pick a drink, follow the steps. Scale it for a crowd, or tell it what's in the fridge.</p>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Try: fruity tequila, hot drinks, for 20 people" aria-label="Search drinks"></label>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search, or try “fruity tequila”" aria-label="Search drinks"></label>
     <div class="und" id="und"></div>
     <div class="chips" id="cats" role="toolbar" aria-label="Categories"></div>
     <div class="chips fx" id="fx" role="toolbar" aria-label="Quick filters"></div>
@@ -123,9 +125,11 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .alm h4{margin:4px 0 0;font-size:16px}
 .alm button{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:0;border-radius:14px;padding:0 14px;min-height:48px;text-align:left;font-weight:700}
 .alm button span{color:light-dark(#a01d2c,#ff9aa8);font-weight:500;font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px auto 0}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:16px auto 0}
 .tile{display:flex;align-items:center;gap:14px;border:0;border-radius:20px;padding:14px 16px;text-align:left;min-height:96px;transition:transform .15s}
 .tile:hover{transform:translateY(-2px)}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{flex-direction:column;align-items:flex-start;text-align:left}}
+@media(min-width:1100px){.tile{flex-direction:row;align-items:center}}
 .tile small{display:block;font-weight:700;font-size:12px}
 .tile b{display:block;font-family:Shrikhand,serif;font-weight:400;font-size:24px;line-height:1.1}
 .tile span{font-size:13px}
