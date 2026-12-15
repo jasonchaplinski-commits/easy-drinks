@@ -55,7 +55,7 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - My Bar: saved bottles, "what to buy next", "almost there" drinks
 - Party mode: pitcher amounts for any number of guests plus a shopping list
 - Flavor finder: mood presets and sweet/sour/strong/fizzy sliders
-- Party section: vodka seltzer cooler (vodka + 2-liter seltzer water + MiO, 3-gallon cooler, two flavors), jello shots, alcohol-free party punch
+- Party section: vodka seltzer cooler (vodka + 2-liter seltzer + MiO or store-brand enhancer), jungle juice, red sangria, spiked pink lemonade, rum punch, jello shots, alcohol-free party punch
 - Seasonal picks and a shareable "I made a…" picture
 - iPhone install guide (Add to Home Screen) shown once on iPhone, and from the footer
 
