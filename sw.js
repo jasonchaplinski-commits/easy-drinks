@@ -1,5 +1,5 @@
 // Easy Drinks offline support. Bump VERSION whenever you upload a new index.html.
-const VERSION = 'easy-drinks-v15';
+const VERSION = 'easy-drinks-v16';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
