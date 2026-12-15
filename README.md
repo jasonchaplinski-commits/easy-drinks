@@ -6,6 +6,8 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - **Bartender Academy:** quick quiz, flashcards, build the drink, bar basics, bar tools with pictures, pours cheat sheet (1 shot = 1½ oz), bar terms, and a timed test (pick drinks, set questions, timer and pass score, test-mode lock, results by drink). Saved on the phone; hidden in under-21 mode.
 
+- **"What can I make with ___?"** Ask the bartender understands any ingredient or brand (Kahlua, Fireball, Malibu…), forgives spellings (lemon chello → limoncello), checks My Bar, and looks up online when the app has none.
+
 ## What's in this folder
 
 | File | What it does |
@@ -68,6 +70,6 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - Seasonal picks and a shareable "I made a…" picture
 - iPhone install guide (Add to Home Screen) shown once on iPhone, and from the footer
 
-- 113 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
+- 119 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
 - No accounts, no tracking, no ads. Favorites and settings stay on each person's phone.
 - "Drink responsibly" note in the footer.
