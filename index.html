@@ -221,6 +221,7 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 .seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:none;min-height:44px;padding:0 16px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--ch);color:#ffe9e2}
+.shn{margin:6px 0 0;font-size:13px;color:var(--mut)}
 .pan h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:20px;margin:22px 0 8px}
 .li{list-style:none;padding:0;margin:0}
 .li li{border-bottom:1.5px solid var(--line)}
@@ -532,7 +533,12 @@ const save=()=>{try{localStorage.setItem('easydrinks',JSON.stringify({favs:[...s
 const $=id=>document.getElementById(id);
 const fr={.25:'¼',.5:'½',.75:'¾',.33:'⅓',.67:'⅔'};
 function fmt(n){const w=Math.floor(n),f=Math.round((n-w)*100)/100;const s=fr[f]||(f?f.toString().slice(1):'');return (w||!s?w:'')+(w&&s?' ':'')+(s||'')||'0'}
+const NOSHOT=/wine|prosecco|lager|beer|cider|bitters|sauce/i,FIZZ=/soda|tonic|ginger beer|ginger ale|cola|sprite|seltzer|sparkling|lemon-lime/i;
+const SFR=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']];
+function shotStr(oz){const n=oz/1.5;let w=Math.floor(n),f=n-w,best=SFR[0];for(const x of SFR)if(Math.abs(x[0]-f)<Math.abs(best[0]-f))best=x;if(best[0]===1){w++;best=SFR[0]}
+ const lbl=(w?w:'')+best[1]||'0',ozs=fmt(Math.round(oz*4)/4).replace(' ','');return `${lbl} shot${n>1.1?'s':''} (${ozs} oz)`}
 function amt(i,sv){const[a,u]=i;if(a==null)return 'To taste';let n=a*sv;
+ if(u==='oz'&&st.unit==='shots'){if(BOOZE.test(i[2])&&!NOSHOT.test(i[2])&&n>=.45)return shotStr(n);if(FIZZ.test(i[2])&&!BOOZE.test(i[2]))return n<2?`Splash (about ${fmt(Math.round(n*2)/2).replace(' ','')} oz)`:`Fill glass (about ${fmt(Math.round(n*2)/2).replace(' ','')} oz)`}
  if(u==='oz'&&st.unit==='ml')return Math.round(n*30/5)*5+' ml';
  n=Math.round(n*4)/4;const un=u==='dash'?(n>1?'dashes':'dash'):u;return fmt(n)+(un?' '+un:'')}
 
@@ -597,7 +603,8 @@ function render(){if(mode==='r'&&!D[cur]){$('sh').classList.remove('on');documen
  ${P?`<div class="pr"><div class="step"><button id="gm" aria-label="Fewer guests">−</button><b>${pg} guests</b><button id="gp" aria-label="More guests">+</button></div>
  <div class="seg">${[1,2,3].map(n=>`<button data-e="${n}" aria-pressed="${pe===n}">${n} each</button>`).join('')}</div></div>`:''}</div>
  <div class="ctl">${P?'':`<div class="step"><button id="mn" aria-label="Fewer servings">−</button><b>${sv} ${U}${sv>1?(d.y?'es':'s'):''}</b><button id="pl" aria-label="More servings">+</button></div>`}
- <div class="seg"><button data-u="oz" aria-pressed="${st.unit==='oz'}">oz</button><button data-u="ml" aria-pressed="${st.unit==='ml'}">ml</button></div></div>
+ <div class="seg"><button data-u="oz" aria-pressed="${st.unit==='oz'}">oz</button><button data-u="shots" aria-pressed="${st.unit==='shots'}">shots</button><button data-u="ml" aria-pressed="${st.unit==='ml'}">ml</button></div></div>
+ ${st.unit==='shots'?'<p class="shn">1 shot = 1½ oz = 44 ml · the big side of a jigger</p>':''}
  <h3>${P?(d.y?`${N} batch${N>1?'es':''} · ${N*d.y} shots`:`Batch for ${N} drinks`):(d.y?`Makes ${sv*d.y} shots`:'Ingredients')}</h3>
  <div class="pmw"><div class="pm" id="pm">${meter(d,0)}<div id="pmt">0 of ${d.ing.length} poured</div></div>
  <ul class="li">${d.ing.map(i=>`<li><label><input type="checkbox" class="ck"><span class="a">${P?bamt(i,N):amt(i,sv)}</span><span>${i[2]}${i[3]?' <span class="o">optional</span>':''}${st.have.size&&!i[3]&&!st.have.has(i[2])?' <span class="o" style="color:#c0242c">· need</span>':''}</span></label></li>`).join('')}
