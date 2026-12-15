@@ -64,6 +64,6 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - Seasonal picks and a shareable "I made a…" picture
 - iPhone install guide (Add to Home Screen) shown once on iPhone, and from the footer
 
-- 105 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
+- 113 drinks. An age check on first open: 21+ sees everything, under 21 sees the 26 alcohol-free ones. Change it in the footer.
 - No accounts, no tracking, no ads. Favorites and settings stay on each person's phone.
 - "Drink responsibly" note in the footer.
