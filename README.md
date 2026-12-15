@@ -60,7 +60,7 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - Smart search: type in plain words ("fruity tequila", "hot drinks", "for 20 people") plus quick filters
 - Ask the bartender: describe what you have and the mood, get picks from the app. If a drink isn't in the app, it looks it up in TheCocktailDB online and offers to save it to My recipes.
-  - Uses TheCocktailDB free test key "1". Before a wide public release, buy their Premium key (about $10 one time) and replace CDB_KEY='1' in index.html.
+  - Uses TheCocktailDB Premium V2 key (lifetime, bought Dec 15, 2026) in CDB_KEY in index.html.
 - Add your own drink: save, edit and delete your own recipes (saved on each phone)
 - Measure in oz, shots or ml: shots show liquor as 1 shot = 1½ oz with ounces beside it; sodas say "Fill glass" or "Splash"
 - Splash screen with "Created by Jason Chaplinski"

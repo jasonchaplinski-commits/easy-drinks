@@ -1150,7 +1150,7 @@ function renderAI(){
  if(sh2){const d=DBC[+sh2.dataset.showdb];if(d){chat.push({b:true,h:dbAnswer([d,...DBC.filter(x=>x!==d)],{})});renderAI()}return}
  if(an){openAdd(null);F.n=an.dataset.addname;F.c=1;renderAdd();return}if(p){PN=+p.dataset.pn||0;open(+p.dataset.pick);PN=0}else if(q)ask(q.dataset.q)};
  const pn=$('pan');pn.scrollTop=pn.scrollHeight}
-let LK={};const CDB_KEY='1'; // swap '1' for the TheCocktailDB premium key before wide release
+let LK={};const CDB_KEY='961249867'; // TheCocktailDB premium V2 key (lifetime)
 function ask(text,noLook){const clean=text.replace(/[<>&"]/g,' ');if(!noLook){chat.push({b:false,h:clean});lastQ=clean}LK=noLook?{done:true}:{};const h=answer(clean);chat.push({b:true,h});renderAI();
  if(LK.ing){const L=LK,slot=chat.length-1;lookupIng(L.ing).then(r=>{chat[slot]={b:true,h:r?ingAnswer(r,L.pretty):ingMiss(L.pretty)};LK={};renderAI();setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)});LK={}}
  if(LK.pretty){const L=LK,slot=chat.length-1;lookup(L.pretty).then(r=>{chat[slot]={b:true,h:r?dbAnswer(r,L):(LK={done:true},answer(clean).replace(/^/,''))};LK={};renderAI();setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)})}setTimeout(()=>{const pn=$('pan');pn.scrollTop=pn.scrollHeight},30)}
@@ -1236,19 +1236,19 @@ function answer(t){t=fixIng(t);const Q=parseQ(t),lw=t.toLowerCase();
  return `<p>${intro}:</p>`+top.map(x=>card(x.d,hasList?x.miss:[],N)).join('')+(N?`<p>Tap a drink and Party mode is already set for ${N} people, with a shopping list.</p>`:'')+qr()}
 let DBC=[];
 
-async function cdb(path){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);try{const r=await fetch(`https://www.thecocktaildb.com/api/json/v1/${CDB_KEY}/${path}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);return r}catch(e){clearTimeout(tm);return null}}
+async function cdb(path){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);try{const r=await fetch(`https://www.thecocktaildb.com/api/json/v2/${CDB_KEY}/${path}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);return r}catch(e){clearTimeout(tm);return null}}
 async function lookupIng(x){const names=[x];let desc='';const info=await cdb('search.php?i='+encodeURIComponent(x));
  if(info&&Array.isArray(info.ingredients)&&info.ingredients[0]){const g=info.ingredients[0];if(g.strIngredient&&nz(g.strIngredient)!==nz(x))names.push(g.strIngredient);desc=(g.strDescription||'').replace(/\s*[(\[][^)\]]*[)\]]/g,'').split(/(?<=\.)\s/)[0]||'';if(desc.length>170||/[()\[\]\/]/.test(desc))desc=''}
  let ids=[];for(const n of names){const f=await cdb('filter.php?i='+encodeURIComponent(n));if(f&&Array.isArray(f.drinks)){ids=f.drinks.map(d=>d.idDrink);break}}
  if(!ids.length){const s2=await cdb('search.php?s='+encodeURIComponent(x));if(s2&&Array.isArray(s2.drinks))ids=s2.drinks.map(d=>d.idDrink)}
  if(!ids.length)return desc?{list:[],desc}:null;
- const full=(await Promise.all(ids.slice(0,8).map(id=>cdb('lookup.php?i='+id)))).filter(r=>r&&r.drinks&&r.drinks[0]).map(r=>r.drinks[0]);
- let L=full;if(age==='no')L=L.filter(d=>/non/i.test(d.strAlcoholic||''));return{list:L.slice(0,6).map(conv),desc}}
+ const full=(await Promise.all(ids.slice(0,10).map(id=>cdb('lookup.php?i='+id)))).filter(r=>r&&r.drinks&&r.drinks[0]).map(r=>r.drinks[0]);
+ let L=full;if(age==='no')L=L.filter(d=>/non/i.test(d.strAlcoholic||''));return{list:L.slice(0,10).map(conv),desc,total:ids.length}}
 function ingAnswer(r,pretty){if(!r.list.length)return ingMiss(pretty,r.desc);DBC=r.list;
  return `<p>${r.desc?esc(r.desc)+' ':''}I found ${r.list.length} drink${r.list.length>1?'s':''} with ${pretty} in an online drink database — tap one for the recipe:</p><div class="dbl">${r.list.map((d,i)=>`<button data-showdb="${i}">${d.thumb?`<img src="${d.thumb}/small" alt="" loading="lazy" onerror="this.remove()">`:''}<span><b>${d.n}</b><small>${d.ing.slice(0,3).map(i=>i[2]).join(', ')}</small></span></button>`).join('')}</div><p style="font-size:12px;color:var(--mut)">From TheCocktailDB.com. Save any you like to My recipes.</p>`+qr()}
 function ingMiss(pretty,desc){return `<p>${desc?esc(desc)+' ':''}I couldn't find drinks with ${pretty} here or in the online database yet.</p><div class="qr"><a class="web" href="https://www.google.com/search?q=${encodeURIComponent(pretty+' cocktail recipes')}" target="_blank" rel="noopener">Search the web for ${pretty} drinks</a><button data-addname="">+ Add your own drink</button></div>`}
 async function lookup(name){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),7000);
- const r=await fetch(`https://www.thecocktaildb.com/api/json/v1/${CDB_KEY}/search.php?s=${encodeURIComponent(name)}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);
+ const r=await fetch(`https://www.thecocktaildb.com/api/json/v2/${CDB_KEY}/search.php?s=${encodeURIComponent(name)}`,{signal:ctl.signal}).then(x=>x.json());clearTimeout(tm);
  let L=(r&&r.drinks)||[];if(age==='no')L=L.filter(d=>/non/i.test(d.strAlcoholic||''));if(!L.length)return null;
  const nn=nz(name);L.sort((a,b)=>(nz(a.strDrink)===nn?-1:0)-(nz(b.strDrink)===nn?-1:0));return L.slice(0,4).map(conv)}catch(e){return null}}
 const FRC={'½':.5,'¼':.25,'¾':.75,'⅓':.33,'⅔':.67};
