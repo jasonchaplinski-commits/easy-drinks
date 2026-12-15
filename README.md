@@ -1,0 +1,54 @@
+# Easy Drinks — launch guide
+
+Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works in any phone browser, installs to the home screen like a real app, and keeps working with no signal.
+
+## What's in this folder
+
+| File | What it does |
+|---|---|
+| index.html | The whole app |
+| manifest.json | App name, colors and icons for "Install app" |
+| sw.js | Offline support: saves the app on the phone after the first visit |
+| icon-192.png, icon-512.png, icon-maskable-512.png | App icons (Android, Chrome) |
+| apple-touch-icon.png | Home screen icon on iPhone |
+| icon.svg | Icon source, in case you want to change it |
+
+## Put it online with GitHub Pages (about 5 minutes)
+
+1. On GitHub, click **New repository**. Name it `easy-drinks`, set it to **Public**, and click **Create repository**.
+2. Click **uploading an existing file** (or **Add file → Upload files**).
+3. Unzip this folder on your computer and drag **all** the files in, not the folder itself. Click **Commit changes**.
+4. Go to **Settings → Pages**. Under "Build and deployment", set Source to **Deploy from a branch**, Branch to **main** and folder to **/ (root)**, then click **Save**.
+5. Wait 1–2 minutes. Your app is live at:
+   `https://jasonchaplinski-commits.github.io/easy-drinks/`
+
+## Install it on a phone
+
+- **Android (Chrome):** open the link and tap **Install app** at the top, or use the ⋮ menu → **Add to Home screen**.
+- **iPhone (Safari):** open the link, tap **Share**, then **Add to Home Screen**.
+
+## Updating the app later
+
+1. Upload the new `index.html` the same way. It replaces the old one.
+2. Open `sw.js` on GitHub, click the pencil, and change `easy-drinks-v1` to `easy-drinks-v2` (then v3, and so on). Commit.
+   That tells phones there's a new version. People get it the next time they open the app with signal.
+
+## Launch checklist
+
+- [ ] Upload the files and turn on Pages (steps above)
+- [ ] Open the link on your Galaxy and on an iPhone: check the age screen, a recipe, and favorites
+- [ ] Install it to your home screen, turn on airplane mode, and make sure it still opens
+- [ ] Text the link to a few friends to try it
+- [ ] Optional: buy a domain (like easydrinks.app) and connect it in Settings → Pages → Custom domain
+
+## Optional: Google Play Store later
+
+1. Go to pwabuilder.com, paste your GitHub Pages link, and choose **Package for stores → Android**. It builds the Play Store file for you from this same app.
+2. You need a Google Play developer account ($25 one time).
+3. In Play Console, rate the app for **alcohol references** in the content rating questionnaire and set the target audience to **adults (18+)**. Apps that show alcohol must not target kids.
+
+## Built in
+
+- An age check on first open: 21+ sees all 33 drinks, under 21 sees the 9 alcohol-free ones. Change it in the footer.
+- No accounts, no tracking, no ads. Favorites and settings stay on each person's phone.
+- "Drink responsibly" note in the footer.

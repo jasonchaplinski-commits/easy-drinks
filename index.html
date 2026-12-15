@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easy Drinks</title>
+<meta name="claude:search" content="A simple installable drink recipe app with cocktails, shots, mocktails, coffee drinks and smoothies. Search or browse by category, pick what you have on hand to see what you can make, then open a recipe to scale servings, switch oz and ml, and tick off ingredients and steps. Each drink shows a drawn glass in its color on a deep cherry and blush bar-style design. Like a bartender's recipe book or cocktail guide.">
+<meta name="description" content="Easy drink recipes — cocktails, shots, mocktails, coffee and smoothies. Scale servings, switch oz/ml, and see what you can make with what you have.">
+<meta name="theme-color" content="#4a0a1d">
+<meta property="og:title" content="Easy Drinks">
+<meta property="og:description" content="Pick a drink, follow the steps. Cocktails, mocktails, coffee and smoothies.">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3ee,#1a060c);--ink:light-dark(#2a0710,#ffe9e2);--ch:light-dark(#6b0f2a,#3d0a1b);--card:light-dark(#fff,#2a0b15);--line:light-dark(#f0d2c9,#4b1b28);--acc:#ffc93c;--mut:light-dark(#7a4b55,#d6a9b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;color:#ffe9e2;padding:24px 0 0;background:radial-gradient(ellipse 60% 70% at 78% 38%,#c2305a 0,#8a1636 35%,transparent 70%),radial-gradient(ellipse 40% 50% at 10% 0,#7a1430,transparent 70%),#4a0a1d}
+header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 46px);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
+header h1{font-size:clamp(40px,8vw,64px);color:#fff;text-shadow:0 3px 0 #2a0510,0 0 30px #ff6f9155}
+header h1 em{font-style:normal;color:var(--acc)}
+header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
+.surp{background:var(--acc);color:#2a0710;border:0;border-radius:999px;padding:0 20px;min-height:46px;font-weight:700;flex:none;box-shadow:0 4px 0 #b88710;transition:transform .1s}
+.tb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.inst{background:transparent;color:#ffe9e2;border:1.5px solid #ffe9e288;border-radius:999px;padding:0 16px;min-height:46px;font-weight:700}
+.surp:active{transform:translateY(3px);box-shadow:0 1px 0 #b88710}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:end;position:relative}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:8px}}
+.lft{padding-bottom:28px}
+.search{display:flex;align-items:center;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0006}
+.search svg{width:22px;height:22px;margin-left:16px;color:#9b5566;flex:none}
+.search input{flex:1;border:0;padding:0 14px;min-height:56px;font-size:17px;background:#fff;color:#2a0710}
+.search input:focus{outline:none}
+.search:focus-within{outline:3px solid var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 2px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid #ffffff30;background:#ffffff10;color:#ffe9e2;border-radius:999px;padding:0 16px;min-height:42px;font-weight:500;backdrop-filter:blur(4px)}
+.chip[aria-pressed=true]{background:var(--acc);color:#2a0710;border-color:var(--acc);font-weight:700}
+.bar{position:relative}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:0 4%;height:clamp(170px,26vw,250px)}
+.shelf button{border:0;background:none;padding:0;height:100%;display:flex;align-items:flex-end;flex:1;justify-content:center;transition:transform .2s}
+.shelf button:hover{transform:translateY(-6px) rotate(-2deg)}
+.shelf svg{height:var(--h);width:auto;max-width:none;color:#ffe9e2;filter:drop-shadow(0 6px 10px #0007)}
+@media(max-width:560px){.shelf{height:200px;gap:0;padding:0}.shelf button:nth-child(n+5){display:none}.shelf button{flex:0 1 25%}}
+.wood{height:16px;background:linear-gradient(#6e2a1a,#3e1208);border-top:3px solid #a2543a;box-shadow:0 10px 20px #0008;border-radius:3px 3px 0 0}
+.dotd{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;border:0;background:#2a0510;color:#ffe9e2;padding:12px 16px;text-align:left;min-height:56px}
+.dotd small{color:var(--acc);font-weight:700;letter-spacing:.02em}
+.dotd b{font-family:Shrikhand,serif;font-weight:400;font-size:22px;display:block;line-height:1.1}
+.dotd i{font-style:normal;background:var(--acc);color:#2a0710;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;flex:none}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top"><h1>Easy <em>Drinks</em></h1><span class="tb"><button class="inst" id="inst" hidden>Install app</button><button class="surp" id="rand">Surprise me</button></span></div>
+  <div class="hero">
+   <div class="lft">
+    <p>Pick a drink, follow the steps. Scale it for a crowd, or tell it what's in the fridge.</p>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search drinks or ingredients" aria-label="Search drinks"></label>
+    <div class="chips" id="cats" role="toolbar" aria-label="Categories"></div>
+   </div>
+   <div class="bar"><div class="shelf" id="shelf"></div><div class="wood"></div><button class="dotd" id="dotd" aria-label="Drink of the day"></button></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.have{margin:26px auto 0}
+.have details{background:var(--card);border:0;border-radius:20px;padding:0 18px;box-shadow:0 1px 0 var(--line),0 8px 24px light-dark(#6b0f2a14,#0006)}
+.have summary{min-height:60px;font-size:17px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none;gap:10px}
+.have summary::-webkit-details-marker{display:none}
+.have summary b{white-space:nowrap;flex:none;background:var(--acc);color:#2a0710;border-radius:999px;padding:2px 10px;font-size:14px}
+.ing{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 16px}
+.ing button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:0 12px;min-height:38px;font-size:14px}
+.ing button[aria-pressed=true]{background:var(--ch);border-color:var(--ch);color:#ffe9e2}
+.hrow{display:flex;gap:8px;padding-bottom:16px;flex-wrap:wrap}
+.hrow button{border:0;background:none;color:var(--mut);text-decoration:underline;min-height:36px;padding:0 4px}
+</style>
+<section class="wrap have">
+ <details id="hv">
+  <summary><span>What can I make with what I have?</span><b id="hc">0 picked</b></summary>
+  <div class="ing" id="ing"></div>
+  <div class="hrow"><button id="hclr">Clear all</button><span id="hmsg" style="color:var(--mut);font-size:14px;align-self:center"></span></div>
+ </details>
+</section>
+
+<style>
+.listh{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px;gap:10px}
+.listh h2{font-size:clamp(28px,4vw,38px);color:light-dark(#6b0f2a,#ffd2dc)}
+.listh span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;background:var(--card);border:0;border-radius:22px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 8px 24px light-dark(#6b0f2a14,#0006);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 16px 34px light-dark(#6b0f2a26,#000a)}
+.card .pic{position:relative;display:grid;place-items:end center;height:176px;padding-bottom:14px;color:light-dark(#3a0a18,#ffe9e2);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--k) 70%,#fff 30%) 0,color-mix(in srgb,var(--k) 38%,var(--card)) 55%,color-mix(in srgb,var(--k) 22%,var(--card)) 100%)}
+.card .pic::after{content:"";position:absolute;bottom:10px;left:30%;right:30%;height:10px;border-radius:50%;background:#0003;filter:blur(4px)}
+.card .pic svg{height:150px;position:relative;z-index:1;transition:transform .25s}
+.card:hover .pic svg{transform:scale(1.06) rotate(-3deg)}
+.card .t{padding:12px 14px 16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:light-dark(#6b0f2a,#ffb3c3);background:light-dark(#fbe3e8,#4b1b28);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.card h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:18px;line-height:1.2}
+.card small{color:var(--mut);font-size:13px;display:block;margin-top:2px}
+.star{position:absolute;top:10px;right:10px;z-index:2;background:var(--acc);color:#2a0710;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+.miss{display:block;color:#c0242c;font-size:13px;margin-top:2px}
+.ok{display:block;color:light-dark(#1d7a3a,#7fdc9a);font-size:13px;font-weight:700;margin-top:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+</style>
+<main class="wrap">
+ <div class="listh"><h2 id="lt">All drinks</h2><span id="ln"></span></div>
+ <div class="grid" id="grid"></div>
+</main>
+<style>
+footer{background:#2a0510;color:#f6c6cf;padding:28px 0 40px;font-size:14px}
+footer .wrap{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
+footer button{background:none;border:0;color:var(--acc);text-decoration:underline;padding:0;min-height:32px;font-size:14px}
+.gate{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#8a1636,#2a0510 75%)}
+.gate.on{display:grid}
+.gbox{max-width:420px;text-align:center;color:#ffe9e2}
+.gbox svg{width:120px;height:150px;color:#ffe9e2}
+.gbox h2{font-size:clamp(34px,8vw,48px);color:#fff;margin:6px 0 10px}
+.gbox p{color:#f8cdd6;margin:0 0 22px}
+.gbox button{display:block;width:100%;min-height:52px;border-radius:999px;font-weight:700;font-size:17px;margin-top:10px}
+.g1{background:var(--acc);color:#2a0710;border:0}
+.g2{background:transparent;color:#ffe9e2;border:1.5px solid #ffe9e288}
+.gbox small{display:block;margin-top:18px;color:#d79aa8}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b>Easy Drinks</b>Made by Jason Chaplinski.</div>
+  <div><b>Drink responsibly</b>Never drink and drive. Know your limit, and keep water on hand.</div>
+  <div><b>Your privacy</b>No sign-up, no tracking. Favorites and settings stay on your device.</div>
+  <div><b>Age setting</b><span id="agl"></span> <button id="agc">Change</button></div>
+ </div>
+</footer>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gh">
+ <div class="gbox"><div id="gimg"></div><h2 id="gh">Welcome!</h2><p>Some recipes here contain alcohol. Please confirm your age.</p>
+ <button class="g1" id="g21">I'm 21 or older</button><button class="g2" id="gno">I'm under 21 — show alcohol-free drinks</button>
+ <small>Please enjoy responsibly.</small></div>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.pan{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding-bottom:30px}
+@media(min-width:800px){.sheet{align-items:center}.pan{border-radius:24px}}
+.ph{position:relative;color:#ffe9e2;padding:64px 20px 24px;display:flex;gap:18px;align-items:flex-end;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 46px)}
+.ph svg{width:150px;height:188px;flex:none;color:#ffe9e2;filter:drop-shadow(0 10px 14px #0008);position:relative}
+.ph>div{position:relative}
+.ph h2{font-size:clamp(32px,6vw,46px);color:#fff;text-shadow:0 2px 0 #0005}
+.ph p{margin:6px 0 0;color:#ffe9e2dd}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0004;color:#fff;font-size:22px}
+.fav{position:absolute;top:12px;right:64px;height:44px;border-radius:999px;border:0;background:#0004;color:#fff;padding:0 14px;font-weight:700}
+.fav[aria-pressed=true]{background:var(--acc);color:#2a0710}
+.bd{padding:0 18px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--card)}
+.step button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:700}
+.step b{min-width:92px;text-align:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;min-height:44px;padding:0 16px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ch);color:#ffe9e2}
+.pan h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:20px;margin:22px 0 8px}
+.li{list-style:none;padding:0;margin:0}
+.li li{border-bottom:1.5px solid var(--line)}
+.li label{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer;padding:6px 0}
+.li input{width:22px;height:22px;accent-color:#6b0f2a;flex:none}
+.li .a{font-weight:700;min-width:84px}
+.li .o{color:var(--mut);font-size:13px}
+.li input:checked~span{opacity:.45;text-decoration:line-through}
+.sl{counter-reset:s;list-style:none;padding:0;margin:0}
+.sl li{display:flex;gap:12px;padding:12px;border-radius:14px;cursor:pointer;align-items:flex-start;margin-bottom:6px;background:var(--card);border:1.5px solid var(--line)}
+.sl li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ch);color:#ffe9e2;display:grid;place-items:center;font-weight:700}
+.sl li.d{opacity:.5}
+.sl li.d::before{content:"✓";background:light-dark(#1d7a3a,#2f8f4c)}
+.tip{background:var(--acc);color:#2a0710;border-radius:14px;padding:12px 14px;margin-top:16px}
+.cp{margin-top:16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+</style>
+<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Recipe"><div class="pan" id="pan"></div></div>
+
+<script>
+{
+const C=['Cocktails','Shots','Mocktails','Coffee & hot','Smoothies'];
+// [amount, unit, ingredient, optional]
+const D=[
+{n:'Margarita',c:0,g:'rocks',k:'#d4e35a',t:5,ing:[[2,'oz','Tequila blanco'],[1,'oz','Lime juice'],[.75,'oz','Orange liqueur'],[.25,'oz','Simple syrup',1],[null,'','Coarse salt for rim',1]],st:['Run a lime wedge around the rim of a rocks glass and dip it in salt.','Add tequila, lime juice, orange liqueur and syrup to a shaker with ice.','Shake hard for 15 seconds until the shaker is frosty.','Strain into the glass over fresh ice. Garnish with a lime wheel.'],tip:'Orange liqueur = Cointreau or triple sec.'},
+{n:'Old Fashioned',c:0,g:'rocks',k:'#c8771f',t:4,ing:[[2,'oz','Bourbon'],[.25,'oz','Simple syrup'],[2,'dash','Angostura bitters'],[1,'','Orange peel',1]],st:['Add syrup and bitters to a rocks glass.','Add bourbon and one large ice cube.','Stir for 20–30 seconds to chill.','Squeeze the orange peel over the drink, rub it on the rim and drop it in.']},
+{n:'Mojito',c:0,g:'highball',k:'#cfe9a8',t:5,ing:[[2,'oz','White rum'],[1,'oz','Lime juice'],[.75,'oz','Simple syrup'],[8,'','Mint leaves'],[2,'oz','Club soda']],st:['Gently press the mint with syrup and lime in a tall glass — bruise it, don\'t shred it.','Add rum and fill the glass with crushed ice.','Stir to mix, then top with club soda.','Garnish with a mint sprig and lime wheel.']},
+{n:'Moscow Mule',c:0,g:'mug',k:'#e8c66a',t:2,ing:[[2,'oz','Vodka'],[.5,'oz','Lime juice'],[4,'oz','Ginger beer']],st:['Fill a copper mug (or any glass) with ice.','Add vodka and lime juice.','Top with ginger beer and give it one gentle stir.','Garnish with a lime wedge.']},
+{n:'Whiskey Sour',c:0,g:'rocks',k:'#e7b64f',t:5,ing:[[2,'oz','Bourbon'],[.75,'oz','Lemon juice'],[.75,'oz','Simple syrup'],[1,'','Egg white',1]],st:['Add everything to a shaker without ice (if using egg white) and shake 10 seconds.','Add ice and shake again until cold.','Strain into a rocks glass over fresh ice.','Garnish with a cherry or orange slice.']},
+{n:'Martini',c:0,g:'martini',k:'#eef2e6',t:3,ing:[[2.5,'oz','Gin'],[.5,'oz','Dry vermouth'],[1,'','Olive or lemon twist',1]],st:['Add gin and vermouth to a mixing glass with ice.','Stir for 30 seconds — stirring keeps it clear and silky.','Strain into a chilled martini glass.','Garnish with an olive or lemon twist.'],tip:'Swap gin for vodka for a vodka martini.'},
+{n:'Cosmopolitan',c:0,g:'martini',k:'#e8477a',t:4,ing:[[1.5,'oz','Vodka'],[.75,'oz','Orange liqueur'],[.5,'oz','Lime juice'],[1,'oz','Cranberry juice']],st:['Add everything to a shaker with ice.','Shake for 15 seconds.','Strain into a chilled martini glass.','Garnish with an orange twist.']},
+{n:'Daiquiri',c:0,g:'coupe',k:'#eaf0b0',t:3,ing:[[2,'oz','White rum'],[1,'oz','Lime juice'],[.75,'oz','Simple syrup']],st:['Add rum, lime and syrup to a shaker with ice.','Shake hard for 15 seconds.','Strain into a chilled coupe.','Garnish with a lime wheel.']},
+{n:'Paloma',c:0,g:'highball',k:'#f7a7a0',t:2,ing:[[2,'oz','Tequila blanco'],[.5,'oz','Lime juice'],[4,'oz','Grapefruit soda'],[null,'','Pinch of salt',1]],st:['Fill a tall glass with ice.','Add tequila, lime juice and a pinch of salt.','Top with grapefruit soda and stir gently.','Garnish with a grapefruit or lime wedge.']},
+{n:'Gin & Tonic',c:0,g:'highball',k:'#e2f1ee',t:2,ing:[[2,'oz','Gin'],[4,'oz','Tonic water'],[1,'','Lime wedge',1]],st:['Fill a glass all the way with ice.','Pour in the gin.','Top with cold tonic, pouring slowly to keep the fizz.','Squeeze in the lime wedge.']},
+{n:'Negroni',c:0,g:'rocks',k:'#c0242c',t:2,ing:[[1,'oz','Gin'],[1,'oz','Campari'],[1,'oz','Sweet vermouth'],[1,'','Orange peel',1]],st:['Add gin, Campari and vermouth to a rocks glass with ice.','Stir for 20 seconds.','Garnish with an orange peel.']},
+{n:'Aperol Spritz',c:0,g:'wine',k:'#f26a1b',t:2,ing:[[3,'oz','Prosecco'],[2,'oz','Aperol'],[1,'oz','Club soda'],[1,'','Orange slice',1]],st:['Fill a wine glass with ice.','Pour in the prosecco, then the Aperol.','Top with a splash of soda.','Garnish with an orange slice.']},
+{n:'Espresso Martini',c:0,g:'martini',k:'#3b2418',t:5,ing:[[2,'oz','Vodka'],[1,'oz','Espresso'],[.5,'oz','Coffee liqueur'],[.25,'oz','Simple syrup',1],[3,'','Coffee beans',1]],st:['Brew a shot of espresso and let it cool a minute.','Add everything to a shaker with plenty of ice.','Shake very hard for 20 seconds — that makes the foam.','Strain into a chilled martini glass and top with 3 coffee beans.'],tip:'Coffee liqueur = Kahlúa or similar.'},
+{n:'White Russian',c:0,g:'rocks',k:'#d9b98f',t:2,ing:[[2,'oz','Vodka'],[1,'oz','Coffee liqueur'],[1,'oz','Heavy cream']],st:['Fill a rocks glass with ice.','Add vodka and coffee liqueur and stir.','Slowly pour the cream over the back of a spoon so it floats on top.','Serve as is for the swirl look, or stir it all together.'],tip:'Coffee liqueur = Kahlúa. Leave out the cream and it\'s a Black Russian. Milk or half-and-half works for a lighter drink.'},
+{n:'Bloody Mary',c:0,g:'highball',k:'#b5261e',t:5,ing:[[1.5,'oz','Vodka'],[4,'oz','Tomato juice'],[.5,'oz','Lemon juice'],[2,'dash','Worcestershire sauce'],[2,'dash','Hot sauce'],[null,'','Celery salt & black pepper',1]],st:['Add everything to a glass or shaker with ice.','Roll it back and forth between two glasses (or stir) — don\'t shake hard.','Pour into a tall glass with ice.','Garnish with a celery stalk, lemon wedge, pickles — go wild.']},
+{n:'Rum & Coke',c:0,g:'highball',k:'#5a2a14',t:1,ing:[[2,'oz','Dark or spiced rum'],[4,'oz','Cola'],[.5,'oz','Lime juice',1]],st:['Fill a tall glass with ice.','Add rum and lime juice.','Top with cola and stir once.'],tip:'With the lime it\'s called a Cuba Libre.'},
+{n:'Screwdriver',c:0,g:'highball',k:'#ffb22e',t:1,ing:[[2,'oz','Vodka'],[5,'oz','Orange juice']],st:['Fill a glass with ice.','Add vodka and orange juice.','Stir and serve with an orange slice.']},
+{n:'Long Island Iced Tea',c:0,g:'highball',k:'#b9672a',t:5,ing:[[.5,'oz','Vodka'],[.5,'oz','Gin'],[.5,'oz','White rum'],[.5,'oz','Tequila blanco'],[.5,'oz','Orange liqueur'],[.75,'oz','Lemon juice'],[.5,'oz','Simple syrup'],[1,'oz','Cola']],st:['Add everything except the cola to a shaker with ice.','Shake for 10 seconds.','Strain into a tall glass with fresh ice.','Top with cola and garnish with a lemon wedge.'],tip:'Strong — this is about 2.5 standard drinks.'},
+{n:'Piña Colada',c:0,g:'tall',k:'#fff1c9',t:5,ing:[[2,'oz','White rum'],[1.5,'oz','Cream of coconut'],[1.5,'oz','Pineapple juice'],[.5,'oz','Lime juice'],[1,'cup','Ice']],st:['Add everything to a blender.','Blend until smooth and slushy.','Pour into a tall glass.','Garnish with a pineapple wedge and cherry.'],tip:'Cream of coconut (Coco López) is sweet — not the same as coconut milk.'},
+{n:'Lemon Drop Shot',c:1,g:'shot',k:'#f4e36b',t:3,ing:[[1,'oz','Vodka'],[.5,'oz','Lemon juice'],[.5,'oz','Simple syrup'],[null,'','Sugar for rim',1]],st:['Wet the rim of a shot glass and dip in sugar.','Shake vodka, lemon and syrup with ice.','Strain into the shot glass.']},
+{n:'Green Tea Shot',c:1,g:'shot',k:'#c9d77a',t:3,ing:[[.5,'oz','Irish whiskey'],[.5,'oz','Peach schnapps'],[.5,'oz','Sour mix'],[.25,'oz','Lemon-lime soda']],st:['Shake whiskey, schnapps and sour mix with ice.','Strain into a shot glass.','Top with a splash of lemon-lime soda.'],tip:'No tea in it — it\'s named for the color.'},
+{n:'Kamikaze',c:1,g:'shot',k:'#dfeaa0',t:2,ing:[[1,'oz','Vodka'],[.5,'oz','Orange liqueur'],[.5,'oz','Lime juice']],st:['Shake everything with ice.','Strain into a shot glass.']},
+{n:'Virgin Mojito',c:2,g:'highball',k:'#d6efb4',t:4,ing:[[1,'oz','Lime juice'],[.75,'oz','Simple syrup'],[8,'','Mint leaves'],[5,'oz','Club soda']],st:['Gently press mint with lime and syrup in a tall glass.','Fill with crushed ice.','Top with club soda and stir.','Garnish with mint and lime.']},
+{n:'Shirley Temple',c:2,g:'highball',k:'#ff6f7d',t:1,ing:[[6,'oz','Lemon-lime soda'],[.5,'oz','Grenadine'],[1,'','Maraschino cherry',1]],st:['Fill a glass with ice and pour in the soda.','Slowly add grenadine — it sinks for a sunset look.','Top with a cherry.'],tip:'Use cola instead of lemon-lime soda for a Roy Rogers.'},
+{n:'Arnold Palmer',c:2,g:'highball',k:'#d9a441',t:1,ing:[[4,'oz','Iced tea'],[4,'oz','Lemonade']],st:['Fill a glass with ice.','Pour in iced tea and lemonade, half and half.','Stir and add a lemon wedge.']},
+{n:'Cranberry Spritz',c:2,g:'wine',k:'#c8233f',t:2,ing:[[3,'oz','Cranberry juice'],[.5,'oz','Lime juice'],[3,'oz','Club soda'],[1,'','Rosemary sprig',1]],st:['Fill a wine glass with ice.','Add cranberry and lime juice.','Top with club soda.','Garnish with rosemary — great for the holidays.']},
+{n:'Irish Coffee',c:3,g:'mug',k:'#4a2a1a',t:5,ing:[[1.5,'oz','Irish whiskey'],[4,'oz','Hot coffee'],[2,'tsp','Brown sugar'],[1,'oz','Heavy cream']],st:['Warm the mug with hot water, then dump it out.','Stir brown sugar into the hot coffee until dissolved.','Add whiskey.','Lightly whip the cream until just thick, and float it on top over a spoon. Don\'t stir.']},
+{n:'Hot Toddy',c:3,g:'mug',k:'#d7922e',t:4,ing:[[1.5,'oz','Whiskey'],[.5,'oz','Honey'],[.5,'oz','Lemon juice'],[4,'oz','Hot water'],[1,'','Cinnamon stick',1]],st:['Add honey and lemon to a mug.','Pour in hot water and stir until the honey melts.','Add whiskey and stir.','Garnish with a cinnamon stick and lemon slice.']},
+{n:'Iced Latte',c:3,g:'highball',k:'#c7a07a',t:3,ing:[[2,'oz','Espresso'],[6,'oz','Milk'],[.5,'oz','Simple syrup',1]],st:['Brew a double shot of espresso (or ½ cup strong coffee).','Fill a glass with ice and add milk.','Stir in syrup if you like it sweet.','Pour the espresso over the top.']},
+{n:'Hot Chocolate',c:3,g:'mug',k:'#6b3a22',t:6,ing:[[1,'cup','Milk'],[2,'tbsp','Cocoa powder'],[2,'tbsp','Sugar'],[.25,'tsp','Vanilla extract',1],[null,'','Pinch of salt',1]],st:['Whisk cocoa, sugar and salt with a splash of milk in a pot to make a paste.','Add the rest of the milk and heat on medium, whisking.','Pull it off the heat before it boils and stir in vanilla.','Pour into a mug and top with marshmallows or whipped cream.']},
+{n:'Strawberry Banana Smoothie',c:4,g:'tall',k:'#ef6f86',t:4,ing:[[1,'cup','Strawberries'],[1,'','Banana'],[.5,'cup','Yogurt'],[.5,'cup','Milk'],[1,'tsp','Honey',1]],st:['Add milk and yogurt to the blender first — it blends easier.','Add strawberries, banana and honey.','Blend until smooth. Add ice or frozen fruit to thicken.','Pour and serve right away.']},
+{n:'Chocolate PB Shake',c:4,g:'tall',k:'#8a5a3a',t:4,ing:[[2,'cup','Vanilla ice cream'],[.5,'cup','Milk'],[2,'tbsp','Peanut butter'],[1,'tbsp','Chocolate syrup']],st:['Add milk, peanut butter and syrup to the blender.','Add ice cream.','Blend just until smooth — over-blending makes it thin.','Pour and top with whipped cream.']},
+{n:'Tropical Green Smoothie',c:4,g:'tall',k:'#9ccc5a',t:4,ing:[[1,'cup','Spinach'],[1,'cup','Frozen pineapple'],[.5,'','Banana'],[1,'cup','Coconut water']],st:['Add coconut water and spinach and blend until the leaves disappear.','Add pineapple and banana.','Blend until smooth.','Serve cold — you won\'t taste the spinach.']}
+];
+
+const GN={Margarita:'lime salt','Old Fashioned':'orange',Mojito:'mint lime','Moscow Mule':'lime','Whiskey Sour':'cherry',Martini:'olive',Cosmopolitan:'orange',Daiquiri:'lime',Paloma:'grape','Gin & Tonic':'lime',Negroni:'orange','Aperol Spritz':'orange','Espresso Martini':'beans','White Russian':'','Bloody Mary':'celery','Rum & Coke':'lime',Screwdriver:'orange','Long Island Iced Tea':'lemon','Piña Colada':'pine cherry','Lemon Drop Shot':'lemon salt','Green Tea Shot':'lime',Kamikaze:'lime','Virgin Mojito':'mint lime','Shirley Temple':'cherry','Arnold Palmer':'lemon','Cranberry Spritz':'rosemary','Irish Coffee':'cream','Hot Toddy':'cinnamon lemon','Iced Latte':'','Hot Chocolate':'cream','Strawberry Banana Smoothie':'berry','Chocolate PB Shake':'cream','Tropical Green Smoothie':'pine'};
+const FIZ=new Set(['Mojito','Moscow Mule','Paloma','Gin & Tonic','Aperol Spritz','Rum & Coke','Long Island Iced Tea','Virgin Mojito','Shirley Temple','Cranberry Spritz','Green Tea Shot','Arnold Palmer']);
+// liquid, outline, highlight, rim [x,y], liquid top y, liquid x-range
+const GL={
+ rocks:{l:'M20 48h40l-1.6 40H21.6z',o:'M16 30l4 62h40l4-62',h:'M21 38l2.6 46',r:[62,32],y:48,x:[21,59],ice:1},
+ highball:{l:'M26 30h28v60H26z',o:'M24 12v80h32V12',h:'M28.5 18v68',r:[56,14],y:30,x:[27,53],ice:1,straw:1},
+ coupe:{l:'M16 34Q40 62 64 34z',o:'M12 28Q40 72 68 28M40 51v35M27 88h26',h:'M18 34Q24 44 31 48',r:[66,30],y:34,x:[18,62]},
+ martini:{l:'M18 30h44L40 54z',o:'M10 22h60L40 58zM40 58v28M27 88h26',h:'M17 26l12 13',r:[68,22],y:30,x:[20,60]},
+ shot:{l:'M31 64h18l-1.5 26h-15z',o:'M28 52l3 40h18l3-40',h:'M32 58l1.4 28',r:[51,52],y:64,x:[32,48]},
+ mug:{l:'M20 42h34v46H20z',o:'M17 32v58h40V32M57 44h6a9 9 0 0 1 0 18h-6',h:'M22 40v44',r:[54,32],y:42,x:[21,53]},
+ wine:{l:'M24 34Q40 60 56 34z',o:'M24 12Q17 54 40 58Q63 54 56 12M40 58v28M27 88h26',h:'M26 20Q23 36 28 46',r:[56,14],y:34,x:[25,55],ice:1},
+ tall:{l:'M23 30h34l-4.5 60h-25z',o:'M20 16l6.5 76h27l6.5-76',h:'M25 24l5 60',r:[58,18],y:30,x:[24,56],straw:1}
+};
+const wheel=(x,y,a,b)=>`<g transform="translate(${x} ${y})"><circle r="10" fill="${a}"/><circle r="7.5" fill="${b}"/><path d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5" stroke="${a}" stroke-width="1.2" opacity=".7"/></g>`;
+let uid=0;
+function svg(d,big){const g=GL[d.g],id='q'+(++uid),c=d.k,gn=(GN[d.n]||'').split(' '),[rx,ry]=g.r,hot=d.c===3&&d.g==='mug'&&d.n!=='Moscow Mule';
+ let o=`<svg viewBox="0 0 80 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".78"/><stop offset="1" style="stop-color:color-mix(in srgb,${c} 75%,#000)"/></linearGradient><clipPath id="c${id}"><path d="${g.l}"/></clipPath></defs>`;
+ if(hot)o+=`<path d="M28 24q-4-6 0-12t0-12M38 26q-4-6 0-12t0-12M48 24q-4-6 0-12" stroke="currentColor" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>`;
+ if(gn.includes('celery'))o+=`<path d="M48 70L60 2" stroke="#7cbf3f" stroke-width="5" stroke-linecap="round"/><path d="M58 8l6-6M57 12l-6-4" stroke="#5a9e2a" stroke-width="3" stroke-linecap="round"/>`;
+ if(g.straw&&d.c!==3)o+=`<path d="M${g.x[1]-6} ${g.y+40}L${rx+8} 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M${g.x[1]-6} ${g.y+40}L${rx+8} 0" stroke="#e8334f" stroke-width="4" stroke-dasharray="4 4" stroke-linecap="round"/>`;
+ o+=`<path d="${g.o.split('M').slice(0,2).join('M')}" fill="currentColor" fill-opacity=".07"/>`;
+ o+=`<path d="${g.l}" fill="url(#${id})"/><g clip-path="url(#c${id})">`;
+ o+=`<rect x="0" y="${g.y}" width="80" height="2.5" fill="#fff" opacity=".35"/>`;
+ if(g.ice&&!hot&&d.c!==4){const m=(g.x[0]+g.x[1])/2;o+=`<rect x="${m-11}" y="${g.y+3}" width="11" height="11" rx="2.5" fill="#fff" opacity=".45" transform="rotate(-8 ${m-6} ${g.y+8})"/><rect x="${m+1}" y="${g.y+10}" width="10" height="10" rx="2.5" fill="#fff" opacity=".35" transform="rotate(10 ${m+6} ${g.y+15})"/>`}
+ if(FIZ.has(d.n))for(let i=0;i<7;i++){const x=g.x[0]+4+((i*37)%(g.x[1]-g.x[0]-8)),y=g.y+6+((i*23)%40);o+=`<circle cx="${x}" cy="${y}" r="${1+(i%3)*.5}" fill="#fff" opacity=".6"/>`}
+ if(gn.includes('mint'))o+=`<ellipse cx="${g.x[0]+8}" cy="${g.y+16}" rx="5" ry="2.6" fill="#2f9a4a" transform="rotate(-30 ${g.x[0]+8} ${g.y+16})"/><ellipse cx="${g.x[0]+14}" cy="${g.y+28}" rx="5" ry="2.6" fill="#3fb35a" transform="rotate(25 ${g.x[0]+14} ${g.y+28})"/>`;
+ o+=`</g>`;
+ if(gn.includes('cream')){const[a,b]=g.x;o+=`<path d="M${a-1} ${g.y+2}q0-9 8-8q3-8 11-4q7-6 12 2q8 0 ${b-a-31+2} 10z" fill="#fff8ef" stroke="#e9d6c4" stroke-width="1"/>`}
+ if(gn.includes('beans'))o+=[0,1,2].map(i=>`<ellipse cx="${34+i*6}" cy="${g.y-1+(i%2)}" rx="2.6" ry="1.8" fill="#2a160c"/>`).join('');
+ o+=`<path d="${g.o}" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+ o+=`<path d="${g.h}" stroke="#fff" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>`;
+ if(gn.includes('salt'))o+=Array.from({length:9},(_,i)=>`<circle cx="${(d.g==='shot'?28:16)+i*(d.g==='shot'?3:6)}" cy="${(d.g==='shot'?52:30)+(i%2)}" r="1.3" fill="#fff"/>`).join('');
+ if(gn.includes('olive'))o+=`<path d="M52 8L36 40" stroke="#c9a46a" stroke-width="1.6"/><circle cx="40" cy="33" r="5" fill="#7d9a2e"/><circle cx="40" cy="33" r="1.8" fill="#d63a2a"/>`;
+ const W={lime:['#6fae2a','#d8ef8c'],lemon:['#e7c21e','#fff3a0'],orange:['#ef7d12','#ffcb7a'],grape:['#e8556a','#ffc0b5']};
+ for(const k in W)if(gn.includes(k)){o+=wheel(rx,ry,...W[k]);break}
+ if(gn.includes('cherry'))o+=`<path d="M${rx-6} ${ry-2}q2-10 10-14" stroke="#4a6b1e" stroke-width="1.6" fill="none"/><circle cx="${rx-6}" cy="${ry}" r="5" fill="#c8102e"/><circle cx="${rx-7.5}" cy="${ry-1.5}" r="1.4" fill="#fff" opacity=".7"/>`;
+ if(gn.includes('pine'))o+=`<path d="M${rx-10} ${ry+4}l18-4-6 12z" fill="#f6d24a"/><path d="M${rx+3} ${ry}l3-12M${rx+5} ${ry}l8-8M${rx+1} ${ry}l-2-11" stroke="#3f8f3a" stroke-width="2.4" stroke-linecap="round"/>`;
+ if(gn.includes('berry'))o+=`<path d="M${rx-8} ${ry-4}q8-4 12 4q-2 10-8 12q-6-6-4-16z" fill="#e0283f"/><path d="M${rx-8} ${ry-4}l2-5 3 4 3-4 0 5" fill="#3f8f3a"/>`;
+ if(gn.includes('rosemary'))o+=`<path d="M46 60L58 4" stroke="#3d6e2e" stroke-width="1.6"/>`+[10,18,26,34,42].map(y=>`<path d="M${57-(y-4)*.2} ${y}l-5 2M${57-(y-4)*.2} ${y}l5-1" stroke="#4f8a3a" stroke-width="1.6" stroke-linecap="round"/>`).join('');
+ if(gn.includes('cinnamon'))o+=`<rect x="44" y="4" width="6" height="46" rx="2" fill="#8a4a1f" transform="rotate(14 47 27)"/>`;
+ return o+'</svg>'}
+let st={cat:-1,q:'',have:new Set(),favs:new Set(),unit:'oz'};
+try{const j=JSON.parse(localStorage.getItem('easydrinks')||'{}');st.favs=new Set(j.favs||[]);st.have=new Set(j.have||[]);st.unit=j.unit||'oz'}catch(e){}
+const save=()=>{try{localStorage.setItem('easydrinks',JSON.stringify({favs:[...st.favs],have:[...st.have],unit:st.unit}))}catch(e){}};
+
+const $=id=>document.getElementById(id);
+const fr={.25:'¼',.5:'½',.75:'¾',.33:'⅓',.67:'⅔'};
+function fmt(n){const w=Math.floor(n),f=Math.round((n-w)*100)/100;const s=fr[f]||(f?f.toString().slice(1):'');return (w||!s?w:'')+(w&&s?' ':'')+(s||'')||'0'}
+function amt(i,sv){const[a,u]=i;if(a==null)return 'To taste';let n=a*sv;
+ if(u==='oz'&&st.unit==='ml')return Math.round(n*30/5)*5+' ml';
+ n=Math.round(n*4)/4;const un=u==='dash'?(n>1?'dashes':'dash'):u;return fmt(n)+(un?' '+un:'')}
+
+const req=d=>d.ing.filter(i=>!i[3]).map(i=>i[2]);
+const missing=d=>req(d).filter(x=>!st.have.has(x));
+
+// categories
+let catBtns=[];
+function drawCats(){$('cats').innerHTML=catBtns.map(([l,v])=>`<button class="chip" data-c="${v}" aria-pressed="${st.cat===v}">${l}</button>`).join('')}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=+b.dataset.c;drawCats();draw()});
+
+// pantry
+let allIng=[];
+function drawHave(){$('ing').innerHTML=allIng.map(x=>`<button data-i="${x}" aria-pressed="${st.have.has(x)}">${x}</button>`).join('');$('hc').textContent=st.have.size+' picked'}
+$('ing').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.i;st.have.has(x)?st.have.delete(x):st.have.add(x);b.setAttribute('aria-pressed',st.have.has(x));$('hc').textContent=st.have.size+' picked';save();draw()});
+$('hclr').addEventListener('click',()=>{st.have.clear();save();drawHave();draw()});
+
+function draw(){
+ const q=st.q.trim().toLowerCase();
+ let L=D.filter(d=>(st.cat===-1||(st.cat===-2?st.favs.has(d.n):d.c===st.cat))&&(!q||(d.n+' '+d.ing.map(i=>i[2]).join(' ')+' '+C[d.c]).toLowerCase().includes(q)));
+ const using=st.have.size>0;
+ if(using)L=L.slice().sort((a,b)=>missing(a).length-missing(b).length);
+ $('lt').textContent=st.cat===-1?(using?'Best matches':'All drinks'):st.cat===-2?'Favorites':C[st.cat];
+ $('ln').textContent=L.length+' drink'+(L.length===1?'':'s');
+ const ready=D.filter(d=>!missing(d).length).length;
+ $('hmsg').textContent=using?`You can make ${ready} drink${ready===1?'':'s'} right now.`:'Tap what you have — drinks you can make float to the top.';
+ $('grid').innerHTML=L.length?L.map(d=>{const m=missing(d);
+  const tag=using?(m.length?`<span class="miss">Need ${m.length}: ${m.slice(0,2).join(', ')}${m.length>2?'…':''}</span>`:'<span class="ok">You can make this</span>'):'';
+  return `<button class="card" data-n="${D.indexOf(d)}">${st.favs.has(d.n)?'<span class="star">★</span>':''}<div class="pic" style="--k:${d.k}">${svg(d)}</div><div class="t"><span class="pill">${C[d.c]}</span><h3>${d.n}</h3><small>${d.t} min · ${d.ing.filter(i=>!i[3]).length} ingredients</small>${tag}</div></button>`}).join('')
+  :`<p class="empty">${st.cat===-2?'No favorites yet — tap ☆ Save on any recipe.':'No drinks match that. Try another word.'}</p>`;
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.n)});
+$('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
+
+// detail sheet
+let cur=0,sv=1;
+function open(i){cur=i;sv=1;render();$('sh').classList.add('on');document.body.style.overflow='hidden';$('pan').scrollTop=0;setTimeout(()=>$('pan').querySelector('.x').focus(),30)}
+function close(){$('sh').classList.remove('on');document.body.style.overflow='';draw()}
+function render(){const d=D[cur],f=st.favs.has(d.n);
+ $('pan').innerHTML=`<div class="ph" style="background:radial-gradient(ellipse 55% 90% at 18% 75%,color-mix(in srgb,${d.k} 80%,#fff) 0,${d.k} 35%,transparent 75%),#4a0a1d">${svg(d)}<div><h2>${d.n}</h2><p>${C[d.c]} · ${d.t} min · ${d.ing.length} ingredients</p></div>
+ <button class="fav" id="fv" aria-pressed="${f}">${f?'★ Saved':'☆ Save'}</button><button class="x" id="xx" aria-label="Close">✕</button></div>
+ <div class="bd"><div class="ctl"><div class="step"><button id="mn" aria-label="Fewer servings">−</button><b>${sv} serving${sv>1?'s':''}</b><button id="pl" aria-label="More servings">+</button></div>
+ <div class="seg"><button data-u="oz" aria-pressed="${st.unit==='oz'}">oz</button><button data-u="ml" aria-pressed="${st.unit==='ml'}">ml</button></div></div>
+ <h3>Ingredients</h3><ul class="li">${d.ing.map(i=>`<li><label><input type="checkbox"><span class="a">${amt(i,sv)}</span><span>${i[2]}${i[3]?' <span class="o">optional</span>':''}${st.have.size&&!i[3]&&!st.have.has(i[2])?' <span class="o" style="color:#c0242c">· need</span>':''}</span></label></li>`).join('')}</ul>
+ <h3>Steps</h3><ol class="sl">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol>
+ ${d.tip?`<div class="tip"><b>Tip:</b> ${d.tip}</div>`:''}
+ <button class="cp" id="cp">Copy shopping list</button></div>`;
+ $('xx').onclick=close;
+ $('fv').onclick=()=>{f?st.favs.delete(d.n):st.favs.add(d.n);save();render()};
+ $('mn').onclick=()=>{if(sv>1){sv--;render()}};
+ $('pl').onclick=()=>{if(sv<12){sv++;render()}};
+ $('pan').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.unit=b.dataset.u;save();render()});
+ $('pan').querySelectorAll('.sl li').forEach(li=>li.onclick=()=>li.classList.toggle('d'));
+ $('cp').onclick=async()=>{const txt=d.n+' ('+sv+' serving'+(sv>1?'s':'')+')\n'+d.ing.map(i=>'- '+amt(i,sv)+' '+i[2]).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('cp').textContent='Copied ✓'}catch(e){$('cp').textContent='Copy not allowed here'}};
+}
+$('sh').addEventListener('click',e=>{if(e.target===$('sh'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sh').classList.contains('on'))close()});
+$('rand').addEventListener('click',()=>open(Math.floor(Math.random()*D.length)));
+
+// age gate, drink of the day, shelf
+const ALL=D.slice();
+const BOOZE=/vodka|gin$|rum|tequila|whiskey|bourbon|liqueur|vermouth|campari|aperol|prosecco|schnapps/i;
+const alc=d=>d.ing.some(i=>BOOZE.test(i[2]));
+let age=null;try{age=localStorage.getItem('easydrinks-age')}catch(e){}
+let dd=0;
+function boot(){
+ const kid=age==='no';
+ D.length=0;ALL.filter(d=>!kid||!alc(d)).forEach(d=>D.push(d));
+ catBtns=[['All',-1],['Favorites',-2],...C.map((c,i)=>[c,i]).filter(([,i])=>!kid||i>=2)];
+ if(kid&&(st.cat===0||st.cat===1))st.cat=-1;
+ allIng=[...new Set(D.flatMap(req))].sort();
+ for(const x of [...st.have])if(!allIng.includes(x))st.have.delete(x);
+ const now=new Date();dd=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%D.length;
+ $('dotd').innerHTML=`<span><small>Drink of the day</small><b>${D[dd].n}</b></span><i>Make it</i>`;
+ const SH=kid?[['Cranberry Spritz','82%'],['Shirley Temple','96%'],['Hot Chocolate','74%'],['Strawberry Banana Smoothie','96%']]:[['Aperol Spritz','82%'],['Margarita','66%'],['Cosmopolitan','84%'],['Mojito','96%'],['Lemon Drop Shot','46%'],['Irish Coffee','74%']];
+ $('shelf').innerHTML=SH.map(([n,h])=>{const i=D.findIndex(d=>d.n===n);return `<button data-n="${i}" style="--h:${h}" aria-label="${n}">${svg(D[i])}</button>`}).join('');
+ $('agl').textContent=kid?'Showing alcohol-free drinks.':age==='21'?'Showing all drinks (21+).':'';
+ drawCats();drawHave();draw();
+}
+$('dotd').addEventListener('click',()=>open(dd));
+$('shelf').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.n)});
+function gate(){$('gimg').innerHTML=svg(ALL.find(d=>d.n==='Aperol Spritz'));$('gate').classList.add('on');$('g21').focus()}
+function setAge(v){age=v;try{localStorage.setItem('easydrinks-age',v)}catch(e){}$('gate').classList.remove('on');save();boot()}
+$('g21').onclick=()=>setAge('21');$('gno').onclick=()=>setAge('no');$('agc').onclick=gate;
+boot();if(!age)gate();
+
+// install + offline
+let dp=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
