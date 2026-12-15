@@ -8,6 +8,9 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - **"What can I make with ___?"** Ask the bartender understands any ingredient or brand (Kahlua, Fireball, Malibu…), forgives spellings (lemon chello → limoncello), checks My Bar, and looks up online when the app has none.
 
+- **Drinks with dinner:** pick a meal (or ask the bartender "what goes with salmon?") for wine, cocktail, beer and no-alcohol picks.
+- **Spirits 101:** vodka, gin, rum, tequila, whiskey, brandy, liqueurs, wine — styles and how to drink them.
+
 ## What's in this folder
 
 | File | What it does |
