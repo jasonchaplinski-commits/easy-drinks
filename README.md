@@ -4,7 +4,7 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - **Nicknames:** every drink has an "Also called" line; search forgives typos, learns names you teach it, and links online lookups to drinks it already has.
 
-- **Bartender Academy:** quick quiz, flashcards, build the drink and bar basics, with drinks learned, best score and day streak saved on the phone. Hidden in under-21 mode.
+- **Bartender Academy:** quick quiz, flashcards, build the drink, bar basics, bar tools with pictures, pours cheat sheet (1 shot = 1½ oz), bar terms, and a timed test (pick drinks, set questions, timer and pass score, test-mode lock, results by drink). Saved on the phone; hidden in under-21 mode.
 
 ## What's in this folder
 
