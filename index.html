@@ -563,7 +563,11 @@ function draw(){
  let L=D.filter(d=>inCat(d)&&all.every(f=>f(d))&&[...st.fx].every(k=>FX[k][1](d)));let closest=false;
  if(PQ&&!L.length&&all.length){const sc=D.map(d=>[d,all.filter(f=>f(d)).length]).filter(x=>x[1]>0&&x[1]>=Math.ceil(all.length/2));sc.sort((a,b)=>b[1]-a[1]);L=sc.map(x=>x[0]);closest=L.length>0}
  const using=st.have.size>0;
- if(PQ&&PQ.soft.length)L=L.map(d=>[d,PQ.soft.reduce((s,f)=>s+f(d),0)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const rawW=q?q.toLowerCase().split(/[^a-z0-9ñ]+/).filter(w=>w.length>2&&!STOP.has(w)).map(stem):[];
+ if(PQ&&!all.length&&rawW.length){const th=L.filter(d=>rawW.some(w=>txt(d).includes(w)));if(th.length)L=th}
+ const nameHit=d=>rawW.filter(w=>d.n.toLowerCase().includes(w)).length;
+ if(PQ&&PQ.soft.length)L=L.map(d=>[d,PQ.soft.reduce((s,f)=>s+f(d),0)+nameHit(d)*5]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ else if(rawW.length)L=L.map(d=>[d,nameHit(d)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  else if(using)L=L.slice().sort((a,b)=>missing(a).length-missing(b).length);
  if(PQ&&st.fx.size&&!closest){}
  $('und').innerHTML=PQ&&PQ.chips.length?'Understood: '+PQ.chips.map(c=>`<b>${c}</b>`).join(''):'';
