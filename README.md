@@ -14,6 +14,8 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 - **Popular drinks:** Top 10 (live from TheCocktailDB) and local favorites by state + world; pick your state on the age screen or in the footer.
 - **Bar apps:** ?bar=slug loads a bar's branded menu, splash, icon and manifest from bars/. Sample: ?bar=rusty-lantern. Bars build theirs from "Build your bar's app" in the footer and send the bar file to publish.
 
+- **Animated bartender (option):** tap "🎬 Animated bartender" in Bartender Cat to turn on an animated Cat that waves, shakes and reacts, with an optional read-aloud voice; she also shakes along in Bartender mode. Off by default; respects Reduce Motion.
+
 ## What's in this folder
 
 | File | What it does |
