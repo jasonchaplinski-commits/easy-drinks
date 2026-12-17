@@ -6,9 +6,9 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - **Bartender Academy:** quick quiz, flashcards, build the drink, bar basics, bar tools with pictures, pours cheat sheet (1 shot = 1½ oz), bar terms, and a timed test (pick drinks, set questions, timer and pass score, test-mode lock, results by drink). Saved on the phone; hidden in under-21 mode.
 
-- **"What can I make with ___?"** Ask the bartender understands any ingredient or brand (Kahlua, Fireball, Malibu…), forgives spellings (lemon chello → limoncello), checks My Bar, and looks up online when the app has none.
+- **"What can I make with ___?"** Bartender Cat understands any ingredient or brand (Kahlua, Fireball, Malibu…), forgives spellings (lemon chello → limoncello), checks My Bar, and looks up online when the app has none.
 
-- **Drinks with dinner:** pick a meal (or ask the bartender "what goes with salmon?") for wine, cocktail, beer and no-alcohol picks.
+- **Drinks with dinner:** pick a meal (or ask Bartender Cat "what goes with salmon?") for wine, cocktail, beer and no-alcohol picks.
 - **Spirits 101:** vodka, gin, rum, tequila, whiskey, brandy, liqueurs, wine — styles and how to drink them.
 
 - **Popular drinks:** Top 10 (live from TheCocktailDB) and local favorites by state + world; pick your state on the age screen or in the footer.
@@ -62,7 +62,7 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 ## Built in
 
 - Smart search: type in plain words ("fruity tequila", "hot drinks", "for 20 people") plus quick filters
-- Ask the bartender: describe what you have and the mood, get picks from the app. If a drink isn't in the app, it looks it up in TheCocktailDB online and offers to save it to My recipes.
+- Bartender Cat: describe what you have and the mood, get picks from the app. If a drink isn't in the app, it looks it up in TheCocktailDB online and offers to save it to My recipes.
   - Uses TheCocktailDB Premium V2 key (lifetime, bought Dec 15, 2026) in CDB_KEY in index.html.
 - Add your own drink: save, edit and delete your own recipes (saved on each phone)
 - Measure in oz, shots or ml: shots show liquor as 1 shot = 1½ oz with ounces beside it; sodas say "Fill glass" or "Splash"
