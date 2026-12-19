@@ -191,6 +191,9 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 @media(prefers-reduced-motion:reduce){.catv *{animation:none!important}}
 .catbox{pointer-events:none;display:block;flex:none;margin:-12px -6px -22px -10px}.ph.catph{position:sticky;top:0;z-index:4;box-shadow:0 8px 18px #0004}.catph h2{font-size:clamp(24px,6.5vw,34px);line-height:1.05;overflow-wrap:normal!important;hyphens:manual!important;word-break:normal}.catph p{font-size:13px;margin-top:2px}.ph .catbox svg.catv{width:var(--cs)!important;height:var(--cs)!important}.catph .ctg button{padding:0 8px;white-space:nowrap}.ph.catph{padding:14px 14px 58px!important}.ph.catph>div{position:static}.catph .ctg{position:absolute;left:14px;right:14px;bottom:12px;margin:0;flex-wrap:nowrap}.catph .ctg button{flex:1;min-height:36px;font-size:13px}.catph .catbox svg{display:block}.ctg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ctg button{min-height:32px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#ffe9e2;font-size:12px;font-weight:700;padding:0 10px}.ctg button[aria-pressed=true]{background:#ffc93c;color:#2a0710;border-color:#ffc93c}
 .bmrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.bmcat{display:block;pointer-events:none}
+.sl .sa{color:light-dark(#6b0f2a,var(--acc))}
+.bnd{display:flex;flex-direction:column;gap:10px;margin:18px 0 6px}.bnd div{display:flex;align-items:center;gap:14px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:10px 16px}.bnd b{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(22px,6vw,30px);color:#ffc93c;min-width:96px}.bnd span{font-size:clamp(17px,4.6vw,22px);color:#fff}
+.bgr{display:flex;flex-direction:column;gap:8px;margin:14px 0}.bgr label{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px 14px;color:#fff;font-size:17px;cursor:pointer}.bgr input{width:24px;height:24px;accent-color:#ffc93c;flex:none}.bgr .bq{color:#ffc93c;font-weight:700;min-width:86px}.bgr small{opacity:.7}
 .asoon{margin-top:16px;font-size:14px;opacity:.75}
 .apb{height:8px;background:#ffffff22;border-radius:9px;margin-top:12px;overflow:hidden}.apb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
 .aq{font-size:20px;font-weight:700;margin:4px 0 14px}
@@ -334,7 +337,7 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
 .pr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .shop span{background:var(--acc);color:#2a0710;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px}
 .acts button{min-height:52px;border-radius:999px;font-weight:700;font-size:16px;border:1.5px solid var(--line);background:var(--card)}
 .acts .pri{background:var(--acc);border:0;color:#2a0710;box-shadow:0 4px 0 #b88710}
 .fq{display:grid;gap:8px;margin:14px 0}
@@ -713,7 +716,7 @@ function render(){if(mode==='r'&&!D[cur]){$('sh').classList.remove('on');documen
  $('pan').innerHTML=`<div class="ph" style="background:radial-gradient(ellipse 55% 90% at 18% 75%,color-mix(in srgb,${d.k} 80%,#fff) 0,${d.k} 35%,transparent 75%),#4a0a1d">${svg(d)}<div><h2>${d.n}</h2><p>${C[d.c]} · ${d.t} min · ${d.ing.length} ingredients</p>${akaOf(d).length?`<p class="aka">Also called: ${akaOf(d).slice(0,4).join(', ')}</p>`:''}</div>
  <button class="fav" id="fv" aria-pressed="${f}">${f?'★ Saved':'☆ Save'}</button><button class="x" id="xx" aria-label="Close">✕</button></div>
  <div class="bd">
- <div class="acts"><button class="pri" id="bmo">Bartender mode</button><button id="shr">Share a picture</button></div>
+ <div class="acts"><button class="pri" id="bmo">Bartender mode</button><button id="vjm">▶ Video ↓</button><button id="shr">Share a picture</button></div>
  <div class="party"><label class="sw">${d.y?'Party mode · make a batch':d.c===5?'Party mode · fill the cooler':'Party mode · make a pitcher'}<input type="checkbox" id="pt" ${P?'checked':''}></label>
  ${P?`<div class="pr"><div class="step"><button id="gm" aria-label="Fewer guests">−</button><b>${pg} guests</b><button id="gp" aria-label="More guests">+</button></div>
  <div class="seg">${[1,2,3].map(n=>`<button data-e="${n}" aria-pressed="${pe===n}">${n} each</button>`).join('')}</div></div>`:''}</div>
@@ -725,14 +728,14 @@ function render(){if(mode==='r'&&!D[cur]){$('sh').classList.remove('on');documen
  <ul class="li">${d.ing.map(i=>`<li><label><input type="checkbox" class="ck"><span class="a">${P?bamt(i,N):amt(i,sv)}</span><span>${i[2]}${i[3]?' <span class="o">optional</span>':''}${st.have.size&&!i[3]&&!st.have.has(i[2])?' <span class="o" style="color:#c0242c">· need</span>':''}</span></label></li>`).join('')}
  ${P&&water(d)?`<li><label><input type="checkbox" class="ck"><span class="a">${cups(water(d)*N)}</span><span>Cold water <span class="o">stands in for shaking with ice</span></span></label></li>`:''}</ul></div>
  ${P?`<h3>Shopping list</h3><div class="shop">${shopping(d,N).map(x=>`<span>${x}</span>`).join('')}</div>`:''}
- <h3>Watch how</h3>
- ${(()=>{const v=okYT(d.vid||VID[d.n]);return `<a class="vid" style="--k:${d.k}" href="${v||'https://www.youtube.com/results?search_query='+q('how to make a '+d.n)}" target="_blank" rel="noopener">`})()}${svg(d).replace('<svg ','<svg class="g" ')}<span class="yt">YouTube</span><span class="pb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a0710"/></svg></span><span class="vl">${okYT(d.vid||VID[d.n])?'Watch the video: ':''}How to make a ${d.n}</span></a>
- ${T.length?`<p class="vh">Or pick a teacher:</p><div class="tch">${T.map(t=>`<a href="https://www.youtube.com/results?search_query=${q(t+' '+d.n)}" target="_blank" rel="noopener">${t}</a>`).join('')}${okYT(d.vid||VID[d.n])?`<a href="https://www.youtube.com/results?search_query=${q('how to make a '+d.n)}" target="_blank" rel="noopener">More videos</a>`:''}</div>`:''}
- <h3>Steps</h3><ol class="sl">${d.st.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <h3>Steps</h3><ol class="sl">${stepsWithAmts(d,i=>P?bamt(i,N):amt(i,sv)).map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
  ${d.tip?`<div class="tip"><b>Tip:</b> ${d.tip}</div>`:''}
+ <h3 id="watch">Watch how</h3>
+ ${(()=>{const v=okYT(d.vid||VID[d.n]);return `<a class="vid" style="--k:${d.k}" href="${v||'https://www.youtube.com/results?search_query='+q(vq(d))}" target="_blank" rel="noopener">`})()}${svg(d).replace('<svg ','<svg class="g" ')}<span class="yt">YouTube</span><span class="pb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#2a0710"/></svg></span><span class="vl">${okYT(d.vid||VID[d.n])?'Watch the video: ':''}How to make a ${d.n}</span></a>
+ ${T.length?`<p class="vh">Or pick a teacher:</p><div class="tch">${T.map(t=>`<a href="https://www.youtube.com/results?search_query=${q(t+' '+d.n+' '+(d.c===1?'shot':d.c===2?'mocktail':'cocktail'))}" target="_blank" rel="noopener">${t}</a>`).join('')}${okYT(d.vid||VID[d.n])?`<a href="https://www.youtube.com/results?search_query=${q(vq(d))}" target="_blank" rel="noopener">More videos</a>`:''}</div>`:''}
  <button class="cp" id="cp">${P?'Send shopping list':'Copy ingredient list'}</button>
  ${d.mine?`<div class="mine"><button id="med">Edit my recipe</button><button class="del" id="mdl">Delete</button></div>`:''}</div>`;
- $('xx').onclick=back;
+ $('xx').onclick=back;$('vjm').onclick=()=>$('watch').scrollIntoView({behavior:'smooth',block:'start'});
  $('fv').onclick=()=>{f?st.favs.delete(d.n):st.favs.add(d.n);save();render()};
  if(d.mine){$('med').onclick=()=>openAdd(d);$('mdl').onclick=e=>{if(e.target.dataset.sure){MINE.splice(MINE.findIndex(x=>x.id===d.id),1);saveMine();rebuild();back()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to delete'}}}
  if(!P){$('mn').onclick=()=>{if(sv>1){sv--;render()}};$('pl').onclick=()=>{if(sv<12){sv++;render()}}}
@@ -791,20 +794,49 @@ function shopping(d,N){const L=[];for(const i of d.ing){if(i[3])continue;const[a
  if(d.c===5&&!d.y){const oz=d.ing.filter(i=>i[1]==='oz').reduce((s,i)=>s+i[0],0)*N;if(oz>=200){const co=Math.ceil(oz/320);L.push(`${co} × 3-gallon drink cooler${co>1?'s':''}`)}}
  if(d.y)L.push(`${N*d.y} plastic shot cups (2 oz) with lids`);else if(d.c!==3)L.push(`${Math.max(1,Math.ceil(N/10))} bag${N>10?'s':''} of ice`);return L}
 
+
+// ---- video search words ----
+function vq(d){const kind=d.c===1?'shot':d.c===2?'mocktail':d.c===4?'smoothie':d.c===3?'drink':d.c===5?'party drink':'cocktail';
+ const n=d.n,al=(AKA[d.n]||[])[0];let q=/\b(shot|smoothie|shake|punch|sangria|coffee|latte|cocoa|chocolate|lemonade|tea|cider|wine|spritz|mocktail|cooler)\b/i.test(n)?n:n+' '+kind;
+ if(/remix|sunset|special|blast|harvest/i.test(n)&&al)q=n+' '+al+' '+kind;return q+' recipe'}
+// ---- amounts inside steps ----
+const GENW=new Set(['juice','syrup','sauce','soda','liqueur','water','cream','milk','mix','sugar','salt','ice','cold','fresh','white','dark','light','red','gold','spiced','sparkling','club','simple','sweet','dry','hot','iced','or','and','the','of','for','a','to','rim','slices','slice','leaves','wedge','wedges','peel','sprig','powder','tea','coffee','bitters','wine','cider','punch']);
+const ALSO=[[/lager|\bbeer|ale\b|stout|ipa/i,['beer']],[/tequila/i,['tequila']],[/whisk/i,['whiskey','whisky']],[/bourbon/i,['bourbon','whiskey']],[/\brum\b/i,['rum']],[/vodka/i,['vodka']],[/\bgin\b/i,['gin']],[/prosecco|champagne|sparkling wine/i,['prosecco','champagne','bubbly','sparkling wine']],[/ginger beer/i,['ginger beer']],[/lemon-lime soda|sprite/i,['soda','lemon-lime soda','sprite']],[/club soda|seltzer|soda water/i,['soda','club soda','seltzer']],[/simple syrup/i,['syrup','simple syrup']],[/espresso/i,['espresso','coffee']],[/bitters/i,['bitters']],[/red wine/i,['red wine','wine']],[/white wine/i,['white wine','wine']]];
+function ingKeys(d){const base=d.ing.map(i=>{const n=i[2].toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9' -]/g,' ').replace(/\s+/g,' ').trim(),w=n.split(' ');
+  const k=new Set([n]);if(w.length>1){if(!GENW.has(w[0])&&w[0].length>2)k.add(w[0]);if(!GENW.has(w[w.length-1])&&w[w.length-1].length>2)k.add(w[w.length-1]);k.add(w.slice(-2).join(' '))}
+  for(const[re,a] of ALSO)if(re.test(i[2]))a.forEach(x=>k.add(x));return [...k]});
+ const cnt={};base.forEach(ks=>ks.forEach(k=>cnt[k]=(cnt[k]||0)+1));
+ return base.map(ks=>ks.filter(k=>cnt[k]===1||ks.length===1).sort((a,b)=>b.length-a.length))}
+const GARN='wedges?|wheels?|twists?|peels?|slices?|sprigs?|zest|rim|leaf|leaves';
+const gx=n=>new RegExp('\\b('+GARN+')\\b','i').test(n)?'':'(?!\\s+(?:'+GARN+')\\b)';
+function stepMap(d){const keys=ingKeys(d),map=d.st.map(()=>[]),used=new Set();
+ d.st.forEach((t,si)=>{const lt=' '+t.toLowerCase()+' ';keys.forEach((ks,ii)=>{if(used.has(ii)||d.ing[ii][0]==null)return;for(const k of ks){const re=new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])'+gx(d.ing[ii][2]));if(re.test(lt)&&!new RegExp('except\\s+(?:the\\s+)?'+k).test(lt)){map[si].push([ii,k]);used.add(ii);break}}})});
+ d.st.forEach((t,si)=>{if(/\beverything\b/i.test(t))d.ing.forEach((i,ii)=>{if(!used.has(ii)&&i[0]!=null&&!i[3]&&!map.some(m=>m.some(x=>x[0]===ii))){map[si].push([ii,'']);used.add(ii)}})});return map}
+function stepsWithAmts(d,fmt){const map=stepMap(d);return d.st.map((t,si)=>{let out=t;for(const[ii,k] of map[si]){const a=fmt(d.ing[ii]);if(!a||!k)continue;
+  const re=new RegExp('(\\b(?:the|some|your)\\s+)?((?:cold|chilled|fresh|hot|warm|good)\\s+)?('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![a-z])'+gx(d.ing[ii][2]),'i');
+  const m=out.match(re);if(!m)continue;const before=out.slice(0,m.index);if(/\d\s*(oz|ml|cl|dash(es)?|tsp|tbsp|cups?|shots?)?\s*$/i.test(before)||/\b(a|an|one|except)\s+$/i.test(before+(m[1]||''))&&!d.ing[ii][1])continue;if(/\bexcept\s+$/i.test(before))continue;
+  out=before+`<b class="sa">${a}</b> `+(m[2]||'')+m[3]+out.slice(m.index+m[0].length)}return out})}
+
 // ---------- bartender mode ----------
 let bi=0,bd=null,tmr=null,tleft=0,tlen=0,wl=null;
 function secs(t){const m=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*seconds/i);if(m)return +m[1];if(/shake/i.test(t))return 15;return 0}
-async function openBM(d){pushO(closeBM);bd=d;bi=0;$('bm').classList.add('on');drawBM();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
+async function openBM(d){pushO(closeBM);bd=d;bi=-1;$('bm').classList.add('on');drawBM();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}
 function closeBM(){stopT();$('bm').classList.remove('on');try{wl&&wl.release()}catch(e){}wl=null}
 function stopT(){clearInterval(tmr);tmr=null}
-function drawBM(){const d=bd,n=d.st.length,t=d.st[bi],s=secs(t);stopT();tlen=s;tleft=s;
+function drawBM(){const d=bd,n=d.st.length;stopT();
+ if(bi<0){const GN2={rocks:'Rocks glass',highball:'Tall glass',coupe:'Coupe',martini:'Martini glass',shot:'Shot glass',mug:'Mug',wine:'Wine glass',tall:'Tall glass'};
+  $('bmi').innerHTML=`<div class="bmt"><button id="bmx">✕ Exit</button><span>${d.n} · Get ready</span></div><div class="bars"><i class="on"></i>${d.st.map(()=>'<i></i>').join('')}</div>
+  <h2>Grab these first</h2><p>Tap each one as you set it out</p><div class="bgr">${d.ing.map(i=>`<label><input type="checkbox"><span class="bq">${amt(i,1)||''}</span><span>${i[2]}${i[3]?' <small>(optional)</small>':''}</span></label>`).join('')}<label><input type="checkbox"><span class="bq"></span><span>${GN2[d.g]||'Glass'}${/shake/i.test(d.st.join(' '))?' + shaker':''} + ice</span></label></div>
+  <div class="bmb"><button class="nx" id="bmn">Start step 1 ›</button></div>`;
+  $('bmx').onclick=back;$('bmn').onclick=()=>{bi=0;drawBM()};return}
+ const t=d.st[bi],s=secs(t),need=stepMap(d)[bi].map(([ii])=>d.ing[ii]).filter(i=>i[0]!=null);tlen=s;tleft=s;
  $('bmi').innerHTML=`<div class="bmt"><button id="bmx">✕ Exit</button><span>${wl?'Screen stays on':'Bartender mode'}</span></div>
  <div class="bars">${d.st.map((_,i)=>`<i class="${i<=bi?'on':''}"></i>`).join('')}</div>
- <p>${d.n} · Step ${bi+1} of ${n}</p><h2>${t}</h2>
+ <p>${d.n} · Step ${bi+1} of ${n}</p><h2>${t}</h2>${need.length?`<div class="bnd">${need.map(i=>`<div><b>${amt(i,1)}</b><span>${i[2]}</span></div>`).join('')}</div>`:''}
  ${s?`<div class="bmrow">${CATS.anim?`<span class="bmcat" id="bmcat">${CAT(96,'idle')}</span>`:''}<button class="ring" id="rg" aria-label="Start ${s} second timer">${ring(1)}<b id="rt">0:${String(s).padStart(2,'0')}</b><small id="rs">Tap to start timer</small></button></div>`:bi===n-1&&CATS.anim?`<span class="bmcat" style="align-self:center">${CAT(110,'cheers')}</span>`:''}
  ${bi===n-1&&d.tip?`<p><b>Tip:</b> ${d.tip}</p>`:''}
- <div class="bmb"><button class="bk" id="bmp" ${bi?'':'disabled style="opacity:.4"'}>Back</button><button class="nx" id="bmn">${bi===n-1?'Done — cheers!':'Next step'}</button></div>`;
- $('bmx').onclick=back;$('bmp').onclick=()=>{if(bi){bi--;drawBM()}};$('bmn').onclick=()=>{if(bi<n-1){bi++;drawBM()}else back()};
+ <div class="bmb"><button class="bk" id="bmp">Back</button><button class="nx" id="bmn">${bi===n-1?'Done — cheers!':'Next step'}</button></div>`;
+ $('bmx').onclick=back;$('bmp').onclick=()=>{bi--;drawBM()};$('bmn').onclick=()=>{if(bi<n-1){bi++;drawBM()}else back()};
  const bc=p=>{const e=$('bmcat');if(e)e.innerHTML=CAT(96,p)};
  if(s)$('rg').onclick=()=>{if(tmr){stopT();bc('idle');$('rs').textContent='Paused · tap to go on';return}$('rs').textContent='Tap to pause';bc(/shake/i.test(t)?'shake':'idle');
   tmr=setInterval(()=>{tleft--;$('rt').textContent='0:'+String(Math.max(0,tleft)).padStart(2,'0');$('rg').firstElementChild.outerHTML=ring(tleft/tlen);
@@ -1393,7 +1425,7 @@ const keyI=d=>new Set(d.ing.filter(i=>!i[3]&&!BASIC.test(i[2])).map(i=>stem(nz(i
 function sameAs(x){const a=keyI(x);if(a.size<2)return null;let best=null,bs=0;for(const d of D){const b=keyI(d);const inter=[...a].filter(v=>b.has(v)).length,sc=inter/new Set([...a,...b]).size;if(sc>bs){bs=sc;best=d}}return bs>=.75?best:null}
 function dbAnswer(list,L){DBC=list;const d=list[0];const same=sameAs(d);
  if(same&&L&&L.pretty){LEARN[nz(L.pretty).trim()]=same.n;saveLearn();return `<p>“${L.pretty}” is the same drink as our <b>${same.n}</b> — I'll remember that name.</p>${recipeHTML(same)}${card(same,[],L.Q?L.Q.n:0)}`+qr()}
- return `<p>I found it in an online drink database:</p>${d.thumb?`<img src="${d.thumb}/small" alt="" style="width:140px;height:140px;border-radius:14px;object-fit:cover" loading="lazy" onerror="this.remove()">`:''}${recipeHTML(d)}<div class="qr"><button data-savedb="0">+ Save “${d.n}” to My recipes</button><a class="web" href="${d.vid||'https://www.youtube.com/results?search_query='+encodeURIComponent('how to make a '+d.n)}" target="_blank" rel="noopener">▶ ${d.vid?'Watch the video':'Watch how on YouTube'}</a></div>${list.length>1?`<p>Also found:</p><div class="qr">${list.slice(1).map((x,i)=>`<button data-showdb="${i+1}">${x.n}</button>`).join('')}</div>`:''}<p style="font-size:12px;color:var(--mut)">Recipe from TheCocktailDB.com. Amounts converted to oz.</p>`+qr()}
+ return `<p>I found it in an online drink database:</p>${d.thumb?`<img src="${d.thumb}/small" alt="" style="width:140px;height:140px;border-radius:14px;object-fit:cover" loading="lazy" onerror="this.remove()">`:''}${recipeHTML(d)}<div class="qr"><button data-savedb="0">+ Save “${d.n}” to My recipes</button><a class="web" href="${d.vid||'https://www.youtube.com/results?search_query='+encodeURIComponent((d.c===1?d.n+' shot':d.n+' cocktail')+' recipe')}" target="_blank" rel="noopener">▶ ${d.vid?'Watch the video':'Watch how on YouTube'}</a></div>${list.length>1?`<p>Also found:</p><div class="qr">${list.slice(1).map((x,i)=>`<button data-showdb="${i+1}">${x.n}</button>`).join('')}</div>`:''}<p style="font-size:12px;color:var(--mut)">Recipe from TheCocktailDB.com. Amounts converted to oz.</p>`+qr()}
 function card(d,miss,N){return `<button class="pick" data-pick="${D.indexOf(d)}" data-pn="${N||''}"><span class="ic" style="background:color-mix(in srgb,${d.k} 30%,var(--card))">${svg(d)}</span><span><b>${d.n}</b><small>${miss.length?'Needs '+miss.slice(0,2).join(', ').toLowerCase():N?`Batch for ${N}`:C[d.c]+' · '+d.t+' min'}</small></span><span class="go">Open ›</span></button>`}
 function qr(){const o=age==='no'?['Something sweeter','Hot drink','Surprise me']:['Something stronger','No-alcohol option','Surprise me'];return `<div class="qr">${o.map(x=>`<button data-q="${x==='Surprise me'?x:lastQ+' '+x.replace('Something ','').replace(' option','')}">${x}</button>`).join('')}</div>`}
 $('askb').onclick=openAI;
