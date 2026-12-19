@@ -194,6 +194,7 @@ header p{margin:8px 0 20px;color:#f8cdd6;max-width:46ch;font-size:17px}
 .sl .sa{color:light-dark(#6b0f2a,var(--acc))}
 .bnd{display:flex;flex-direction:column;gap:10px;margin:18px 0 6px}.bnd div{display:flex;align-items:center;gap:14px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:10px 16px}.bnd b{font-family:Shrikhand,serif;font-weight:400;font-size:clamp(22px,6vw,30px);color:#ffc93c;min-width:96px}.bnd span{font-size:clamp(17px,4.6vw,22px);color:#fff}
 .bgr{display:flex;flex-direction:column;gap:8px;margin:14px 0}.bgr label{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px 14px;color:#fff;font-size:17px;cursor:pointer}.bgr input{width:24px;height:24px;accent-color:#ffc93c;flex:none}.bgr .bq{color:#ffc93c;font-weight:700;min-width:86px}.bgr small{opacity:.7}
+.ups{display:block;font-size:13px;margin-top:6px;opacity:.85}
 .asoon{margin-top:16px;font-size:14px;opacity:.75}
 .apb{height:8px;background:#ffffff22;border-radius:9px;margin-top:12px;overflow:hidden}.apb i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
 .aq{font-size:20px;font-weight:700;margin:4px 0 14px}
@@ -263,6 +264,7 @@ footer button{background:none;border:0;color:var(--acc);text-decoration:underlin
   <div><b>Your privacy</b>No sign-up, no tracking. Favorites and settings stay on your device.</div>
   <div><b>Age setting</b><span id="agl"></span> <button id="agc">Change</button></div>
   <div><b>Your region</b><span id="rgl"></span> <button id="rgc">Change</button></div>
+  <div><b>App version</b><span id="apv"></span> <button id="upd">Check for updates</button><span id="ups" class="ups" role="status"></span></div>
   <div><b>For bars &amp; restaurants</b>Your own branded app: logo, house menu, staff training. <button id="forb">Build your bar's app</button></div>
  </div>
 </footer>
@@ -1574,6 +1576,18 @@ function setAge(v){const g=$('greg');if(g&&g.value)setRegion(g.value);age=v;try{
 $('greg').innerHTML='<option value="">Skip</option>'+STATES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')+'<option value="WORLD">Outside the US</option>';if(REGION)$('greg').value=REGION;
 $('rgc').onclick=()=>openPop('local');drawRegLabel();
 $('g21').onclick=()=>setAge('21');$('gno').onclick=()=>setAge('no');$('agc').onclick=gate;
+
+// ---------- Check for updates ----------
+const APPV=40,APPDATE='Dec 18, 2026';
+async function checkUpd(){const b=$('upd'),st=$('ups');b.disabled=true;st.textContent='Checking…';
+ try{const t=await fetch('sw.js?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()});const m=t.match(/easy-drinks-v(\d+)/),latest=m?+m[1]:0;
+  if(latest>APPV){st.textContent='Update found — installing…';
+   try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){await reg.update();await new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};navigator.serviceWorker.addEventListener('controllerchange',fin,{once:true});setTimeout(fin,4000)})}}catch(e){}
+   try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('easy-drinks-v')&&k!=='easy-drinks-v'+latest).map(k=>caches.delete(k)))}catch(e){}
+   st.textContent='Updated! Reloading…';setTimeout(()=>location.reload(),600)}
+  else{st.textContent='✓ You have the latest version';b.disabled=false}}
+ catch(e){st.textContent='Can\'t check right now — you may be offline.';b.disabled=false}}
+$('apv').textContent='Version '+APPV+' · '+APPDATE;$('upd').onclick=checkUpd;
 boot();if(!age)gate();drawAskTile();loadBar();
 
 // splash + iPhone install

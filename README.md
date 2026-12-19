@@ -16,6 +16,8 @@ Easy drink recipes: cocktails, shots, mocktails, coffee and smoothies. It works 
 
 - **Animated bartender (option):** tap "🎬 Animated bartender" in Bartender Cat to turn on an animated Cat that waves, shakes and reacts, with an optional read-aloud voice; she also shakes along in Bartender mode. Off by default; respects Reduce Motion.
 
+- **Releases:** bump BOTH `VERSION` in sw.js and `APPV`/`APPDATE` in index.html together — the footer "Check for updates" button compares them.
+
 ## What's in this folder
 
 | File | What it does |
